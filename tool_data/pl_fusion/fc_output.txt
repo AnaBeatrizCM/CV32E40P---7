@@ -6505,4 +6505,10 @@ fc_shell> report_timing           -delay_type        max                        
 fc_shell> # Report Hold
 fc_shell> report_timing           -delay_type        min                         -scenarios         [get_scenarios]                         -report_by         scenario                         -nworst            3                         -max_paths         10                         -slack_lesser_than 0.0                         -significant_digits 6                         > ${RPT_DIR}/${DESIGN_STAGE}/report_sta_hold.rpt
 fc_shell> report_constraints      -all_violators                         -scenarios [get_scenarios]                         -significant_digits 6                         > ${RPT_DIR}/${DESIGN_STAGE}/report_drv.rpt
-fc_shell> 
+fc_shell> EXIT
+Maximum memory usage for this session: 1434.63 MB
+Maximum memory usage for this session including child processes: 1434.63 MB
+CPU usage for this session:    133 seconds (  0.04 hours)
+Elapsed time for this session:   2399 seconds (  0.67 hours)
+Thank you for using Fusion Compiler.
+

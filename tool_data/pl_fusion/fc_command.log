@@ -220,3 +220,4 @@ gui_zoom -window [gui_get_current_window -types Layout -mru] -factor 0.5 -at_poi
 gui_zoom -window [gui_get_current_window -types Layout -mru] -factor 0.5 -at_point {131.392 152.043}
 gui_zoom -window [gui_get_current_window -types Layout -mru] -factor 0.5 -at_point {131.392 152.043}
 gui_zoom -window [gui_get_current_window -view] -full
+EXIT
