@@ -89,7 +89,7 @@ create_placement -floorplan -use_seed_locs -timing_driven -incremental -effort h
 
 report_app_options plan.place*
 
-# # Unplace all std cells, since only macro place at this stage
+# #Unplace all std cells, since only macro place at this stage
 # #reset_placement -spread_cells
 # #reset_placement
 
@@ -131,7 +131,7 @@ remove_routes -lib_cell_pin_connect
 remove_routes -stripe
 remove_routes -ring
 
-connect_pg_net
+#connect_pg_net
 set_pg_via_master_rule pgvia_8x10 -via_array_dimension {8 10}
 
 set power_nets {VDD}
@@ -147,15 +147,16 @@ set_app_options -name plan.pgroute.ignore_signal_route -value true
 
 ## PG RING 
 create_pg_ring_pattern ring_pattern -horizontal_layer M9 \
-   -horizontal_width {1} -horizontal_spacing {1} \
-   -vertical_layer M8 -vertical_width {1} -vertical_spacing {1} \
+   -horizontal_width {0.30} -horizontal_spacing {0.20} \
+   -vertical_layer M8 -vertical_width {0.30} -vertical_spacing {0.20} \
    -track_alignment auto 
   
 
 set_pg_strategy core_ring \
    -pattern {{name: ring_pattern} \
-   {nets: {VDD VSS}} {offset: {2 2}}} \
+   {nets: {VDD VSS}} {offset: {0.30 0.30}}} \
    -core
+
 
 compile_pg -strategies core_ring
 
@@ -181,26 +182,31 @@ set_pg_strategy M1_rails \
 compile_pg -strategies M1_rails -via_rule {rail_rule}
 
 #############################################################################
+#### rosa vertical
 create_pg_mesh_pattern pg_mesh2 -layers { {{vertical_layer: M2 } {width: 0.15} {spacing: 5} {pitch: 10} {trim: true} }}  -via_rule {}
 set_pg_strategy  pg_strategy2  -core  -pattern {{pattern: pg_mesh2}{nets: {VSS VDD }} } -extension {{stop: inermost_ring}}
 compile_pg -strategies pg_strategy2 -via_rule {rail_rule}
 
+#### rosa horizontal
 create_pg_mesh_pattern pg_mesh3 -layers { {{horizontal_layer: M3} {width: 0.4} {spacing: 11} {pitch: 13} {trim: true}}} -via_rule {}
 set_pg_strategy  pg_strategy3  -core  -pattern {{pattern: pg_mesh3}{nets: {VSS VDD }} } -extension {{stop: inermost_ring}}
 compile_pg -strategies pg_strategy3 
 
+#### verde
 create_pg_mesh_pattern pg_mesh4 -layers { {{vertical_layer: M4 } {width: 0.75} {spacing: 10} {pitch: 20} {trim: true} }}  -via_rule {}
 set_pg_strategy  pg_strategy4  -core  -pattern {{pattern: pg_mesh4}{nets: {VSS VDD }} } -extension {{stop: inermost_ring}}
 compile_pg -strategies pg_strategy4 -via_rule {rail_rule}
 
-# create_pg_mesh_pattern pg_mesh5 -layers { {{horizontal_layer: M5} {width: 4} {spacing: 20} {pitch: 320} {trim: true}}} -via_rule {}
-# set_pg_strategy  pg_strategy5  -core  -pattern {{pattern: pg_mesh5}{nets: {VSS VDD }} } -extension {{stop: inermost_ring}}
-# compile_pg -strategies pg_strategy5 
+#create_pg_mesh_pattern pg_mesh5 -layers { {{horizontal_layer: M5} {width: 4} {spacing: 20} {pitch: 320} {trim: true}}} -via_rule {}
+#set_pg_strategy  pg_strategy5  -core  -pattern {{pattern: pg_mesh5}{nets: {VSS VDD }} } -extension {{stop: inermost_ring}}
+#compile_pg -strategies pg_strategy5 
 
+#### rosa claro vertical
 create_pg_mesh_pattern pg_mesh8 -layers { {{vertical_layer: M8 } {width: 1} {spacing: 15} {pitch: 25} {trim: true} }}  -via_rule {}
 set_pg_strategy  pg_strategy8 -core -pattern {{pattern: pg_mesh8}{nets: {VSS VDD }} } -extension {{stop: outermost_ring}}
 compile_pg -strategies pg_strategy8 
 
+#### rosa horizontal mais larga
 create_pg_mesh_pattern pg_mesh9 -layers { {{horizontal_layer: M9 } {width: 1} {spacing: 10} {pitch: 25} {trim: true} }}  -via_rule {}
 set_pg_strategy  pg_strategy9 -core -pattern {{pattern: pg_mesh9}{nets: {VSS VDD }} } -extension {{stop: outermost_ring}}
 compile_pg -strategies pg_strategy9
@@ -234,7 +240,7 @@ check_pg_connectivity -check_std_cell_pins none
 # Report_timing
 ###############################################################################
 file mkdir             ${RPT_DIR}/${DESIGN_STAGE}
-report_qor              -significant_digits 3 \
+report_qor              -significant_digits 6 \
                         -scenarios [get_scenarios] \
                         > ${RPT_DIR}/report_qor.rpt
 
@@ -291,5 +297,4 @@ date
 after 5000
 start_gui 
 return
-
 
