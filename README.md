@@ -1,87 +1,117 @@
-# CV32E40P Physical Design
+# CV32E40P | Implementação Física
 
-Physical design implementation of the **CV32E40P RISC-V processor core**, using Synopsys Fusion Compiler and the SAED32 technology library.
+Projeto acadêmico de implementação física do núcleo de processador **CV32E40P**, baseado na arquitetura RISC-V, utilizando as ferramentas Synopsys e a tecnologia SAED32 de 32 nm.
 
-This project explores the RTL-to-physical-design flow, covering synthesis, floorplanning, power planning, placement, clock tree synthesis, and routing.
+## Sobre o projeto
 
-## Project Overview
+Este repositório reúne os arquivos, scripts, configurações, relatórios e resultados desenvolvidos durante o estudo e a implementação física do CV32E40P.
 
-The goal of this project is to implement and analyze the physical design of the CV32E40P processor core, evaluating design metrics such as:
+O objetivo é explorar o fluxo de implementação física de circuitos digitais, desde a preparação do projeto e síntese lógica até as etapas de posicionamento, distribuição de clock e roteamento.
 
-- Cell area and utilization
-- Setup and hold timing
-- Signal integrity and electrical constraints
-- Power distribution network connectivity
-- Physical implementation quality
+O projeto utiliza o módulo `cv32e40p_top` como módulo principal.
 
-The design uses `cv32e40p_top` as its RTL top module.
+## Projeto original e créditos
 
-## Technology and Tools
+Este repositório é baseado em uma cópia do projeto original **CV32E40P**, mantido pelo [OpenHW Group](https://github.com/openhwgroup/cv32e40p).
 
-| Component | Configuration |
+O código-fonte original e o projeto são de propriedade de seus respectivos autores e colaboradores. Os créditos, avisos de autoria e termos de licença originais são preservados.
+
+Esta cópia foi criada exclusivamente para **fins acadêmicos, educacionais e de estudo**, como parte de um projeto de implementação física de circuitos digitais.
+
+O projeto original é utilizado como base para aprendizado, experimentação e exploração do fluxo de implementação física utilizando o Synopsys Fusion Compiler.
+
+As modificações, os scripts de implementação, os arquivos de configuração e os resultados de implementação física adicionados a este repositório correspondem ao trabalho acadêmico desenvolvido sobre o projeto original.
+
+Este repositório não constitui uma versão oficial do CV32E40P nem substitui o projeto original.
+
+## Ferramentas e tecnologias
+
+| Componente | Configuração |
 |---|---|
-| Design | CV32E40P |
-| RTL top module | `cv32e40p_top` |
-| Technology | SAED32, 32 nm |
-| Physical design tool | Synopsys Fusion Compiler |
-| Fusion Compiler version | X-2025.06-SP3 |
-| Clock frequency | 200 MHz |
-| Clock period | 5 ns |
-| Supply nets | VDD / VSS |
-| Timing corners | FF / SS / TT |
+| Projeto | CV32E40P |
+| Arquitetura | RISC-V |
+| Módulo principal | `cv32e40p_top` |
+| Tecnologia | SAED32 - 32 nm |
+| Ferramenta de implementação física | Synopsys Fusion Compiler |
+| Versão do Fusion Compiler | X-2025.06-SP3 |
+| Frequência de clock | 200 MHz |
+| Período de clock | 5 ns |
+| Redes de alimentação | VDD / VSS |
+| Corners de temporização | FF / SS / TT |
 
-## Implementation Flow
+## Fluxo de implementação
 
-The physical implementation is organized into sequential stages:
+O desenvolvimento segue as principais etapas do fluxo de implementação física:
 
-1. **Initialization:** technology and library configuration, RTL analysis, elaboration, and timing scenario setup.
-2. **Synthesis:** logic synthesis and optimization using `compile_fusion`.
-3. **Floorplanning:** core definition, placement constraints, and initial physical setup.
-4. **Power Planning:** power rings, power mesh, and PG connectivity verification.
-5. **Placement:** standard-cell placement and optimization.
-6. **Clock Tree Synthesis (CTS):** clock distribution network implementation.
-7. **Routing:** signal routing and final physical optimization.
+1. **Inicialização:** configuração das bibliotecas, arquivos tecnológicos, fontes RTL e cenários de temporização.
+2. **Síntese lógica:** análise e síntese do RTL, com otimização da estrutura lógica do projeto.
+3. **Floorplan:** definição da região do núcleo, configuração das restrições físicas e preparação do layout.
+4. **Planejamento de alimentação (Power Planning):** criação das estruturas de alimentação, incluindo rings e mesh, e verificação da conectividade das redes VDD e VSS.
+5. **Placement:** posicionamento e otimização das células padrão.
+6. **Clock Tree Synthesis (CTS):** construção e otimização da árvore de distribuição do clock.
+7. **Routing:** roteamento das conexões do projeto e otimizações físicas finais.
 
-Each stage uses a saved design checkpoint to preserve implementation progress.
+Cada etapa utiliza checkpoints para preservar os resultados e permitir a continuidade do fluxo de implementação.
 
-## Repository Organization
+## Organização do repositório
 
-The repository contains the RTL source files, technology and library data, implementation scripts, constraints, reports, and generated design databases.
+O repositório reúne os arquivos necessários para a implementação, incluindo fontes RTL, bibliotecas, arquivos tecnológicos, scripts, restrições, relatórios e bancos de dados gerados pelas ferramentas.
 
-Main directories include:
+Entre os principais diretórios estão:
 
-- `rtl/`: RTL source files.
-- `scripts/`: implementation and automation scripts.
-- `tool_data/`: tool-specific setup and configuration files.
-- `constraints/`: timing and design constraints.
-- `tech/`: technology files.
-- `lef/`, `db/`, `libs/`: physical and logical library data.
-- `dlib/`: Fusion Compiler design database.
-- `outputs/`: generated implementation outputs.
-- `rpt/`: reports and analysis results.
-- `docs/`: project documentation.
+- `rtl/`: arquivos de descrição de hardware (RTL).
+- `scripts/`: scripts de execução e automação do fluxo.
+- `tool_data/`: arquivos de configuração específicos das ferramentas.
+- `constraints/`: restrições de temporização e projeto.
+- `tech/`: arquivos relacionados à tecnologia.
+- `lef/`, `db/`, `libs/`: arquivos de bibliotecas lógicas e físicas, conforme a organização utilizada.
+- `dlib/`: banco de dados do projeto no Fusion Compiler.
+- `outputs/`: arquivos gerados durante a implementação.
+- `rpt/`: relatórios de análise e resultados.
+- `docs/`: documentação e registros das decisões de projeto.
 
-## Current Progress
+*A estrutura e os nomes dos diretórios podem variar conforme a organização final do repositório.*
 
-- [x] Design initialization
-- [x] RTL synthesis
-- [x] Floorplanning
-- [x] Power planning and PG connectivity verification
+## Configuração de temporização
+
+O projeto utiliza uma frequência de clock de **200 MHz**, correspondente a um período de **5 ns**.
+
+A análise de temporização considera três corners:
+
+- **FF (Fast-Fast):** condição de operação rápida.
+- **SS (Slow-Slow):** condição de operação lenta.
+- **TT (Typical-Typical):** condição típica de operação.
+
+Essa configuração permite avaliar o comportamento temporal do circuito em diferentes condições de processo, tensão e temperatura.
+
+## Progresso do projeto
+
+- [x] Inicialização do projeto
+- [x] Síntese lógica
+- [x] Floorplan
+- [x] Planejamento de alimentação
+- [x] Verificação de conectividade PG
 - [ ] Placement
-- [ ] Clock Tree Synthesis
+- [ ] Clock Tree Synthesis (CTS)
 - [ ] Routing
-- [ ] Final design analysis
+- [ ] Análise final dos resultados
 
-## Timing Configuration
+## Documentação e resultados
 
-The design is configured for a 200 MHz clock, corresponding to a 5 ns clock period.
+Os relatórios e registros de cada etapa são utilizados para acompanhar a evolução do projeto, documentar decisões de implementação e comparar os resultados das otimizações realizadas.
 
-Multi-corner analysis is performed using three timing corners:
+Entre as métricas acompanhadas estão:
 
-- FF: Fast-Fast
-- SS: Slow-Slow
-- TT: Typical-Typical
+- Área total de células.
+- Utilização do núcleo.
+- Slack de setup e hold (WNS e TNS).
+- Violações de capacitância e transição.
+- Quantidade de buffers e células inseridas.
+- Conectividade das redes de alimentação.
+- Qualidade do posicionamento e roteamento.
 
-## Notes
+---
 
-This repository is part of an academic physical design project. Implementation results, design decisions, and optimization experiments are documented throughout the development process.
+**Projeto desenvolvido para fins acadêmicos e educacionais.**
+
+Baseado no projeto original CV32E40P, mantido pelo [OpenHW Group](https://github.com/openhwgroup/cv32e40p).
