@@ -3920,4 +3920,26 @@ fc_shell> puts "\[VIRTUS-CC\] INFO: Calling GUI ..."
 [VIRTUS-CC] INFO: Calling GUI ...
 fc_shell> echo "*****************************************************************************************"
 *****************************************************************************************
+fc_shell> exit
+fc_shell> save_block -as cv32e40p.dlib:cv32e40p.design
+Information: Overwriting block 'cv32e40p.design' in library 'cv32e40p.dlib'. (DES-025)
+fc_shell> open_block -edit cv32e40p/02_floorplan.abstract
+Warning: Non-editable abstract 'cv32e40p/02_floorplan' can only be opened as read-only (NDM-072)
+Information: Incrementing open_count of block 'cv32e40p.dlib:cv32e40p/02_floorplan.abstract' to 2. (DES-021)
+fc_shell> save_block cv32e40p.dlib:cv32e40p/02_floorplan.abstract
+Error: save_block failed. block 'cv32e40p.dlib:cv32e40p/02_floorplan.abstract' is in read mode. (DES-011)
 fc_shell> 
+fc_shell> set_working_design_stack cv32e40p.dlib:cv32e40p/02_floorplan.design
+fc_shell> set_working_design_stack cv32e40p.dlib:cv32e40p/02_floorplan.abstract
+fc_shell> link_block
+Using libraries: cv32e40p.dlib saed32rvt_c saed32rvt_physical_only
+Visiting block cv32e40p.dlib:cv32e40p/02_floorplan.abstract
+Design 'cv32e40p_top' was successfully linked.
+1
+fc_shell> exit
+Maximum memory usage for this session: 1035.09 MB
+Maximum memory usage for this session including child processes: 1035.09 MB
+CPU usage for this session:     45 seconds (  0.01 hours)
+Elapsed time for this session:   1364 seconds (  0.38 hours)
+Thank you for using Fusion Compiler.
+

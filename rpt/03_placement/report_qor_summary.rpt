@@ -1,0 +1,30 @@
+Warning: Detected pins or ports without physical pin shapes. The first few such pins or ports are: mtvec_addr_i[28], mtvec_addr_i[18], instr_addr_o[31], instr_addr_o[30], instr_addr_o[29]. (DPPA-325)
+****************************************
+Report : qor
+        -summary
+Design : cv32e40p_top
+Version: X-2025.06-SP3
+Date   : Thu Dec 17 17:00:03 2026
+****************************************
+
+Timing
+---------------------------------------------------------------------------
+Context                                 WNS            TNS            NVE
+---------------------------------------------------------------------------
+func_ff            (Setup)             0.36           0.00              0
+func_ss            (Setup)             0.33           0.00              0
+func_tt            (Setup)             0.34           0.00              0
+Design             (Setup)             0.33           0.00              0
+
+func_ff            (Hold)              0.06           0.00              0
+func_ss            (Hold)              0.06           0.00              0
+func_tt            (Hold)              0.06           0.00              0
+Design             (Hold)              0.06           0.00              0
+---------------------------------------------------------------------------
+
+Miscellaneous
+---------------------------------------------------------------------------
+Cell Area (netlist):                          46429.82
+Cell Area (netlist and physical only):        46429.82
+Nets with DRC Violations:       18
+1

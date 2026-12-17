@@ -215,3 +215,11 @@ echo "**************************************************************************
 puts "\[VIRTUS-CC\] INFO: The ${DESIGN_STAGE} for the ${DESIGN} has been completed."
 puts "\[VIRTUS-CC\] INFO: Calling GUI ..."
 echo "*****************************************************************************************"
+exit
+save_block -as cv32e40p.dlib:cv32e40p.design
+open_block -edit cv32e40p/02_floorplan.abstract
+save_block cv32e40p.dlib:cv32e40p/02_floorplan.abstract
+set_working_design_stack cv32e40p.dlib:cv32e40p/02_floorplan.design
+set_working_design_stack cv32e40p.dlib:cv32e40p/02_floorplan.abstract
+link_block
+exit

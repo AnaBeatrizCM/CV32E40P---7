@@ -1,0 +1,56 @@
+****************************************
+ Report : check_design
+ Options: { pre_placement_stage }
+ Design : cv32e40p_top
+ Version: X-2025.06-SP3
+ Date   : Thu Dec 17 16:36:11 2026
+****************************************
+
+****************************************
+Report : Data Mismatches
+Version: X-2025.06-SP3
+Date   : Thu Dec 17 16:36:11 2026
+****************************************
+
+==============================
+Design : cv32e40p
+==============================
+Mismatch Type                        Total Count   Repaired  Unrepaired
+--------------------------------------------------------------------------------
+layer_missing_prefer_direction       1             0         1
+1
+Using libraries: cv32e40p.dlib saed32rvt_c saed32rvt_physical_only
+Updating block cv32e40p.dlib:cv32e40p/03_placement.design
+Information: Total 1 mismatches are found on block 'cv32e40p.dlib:cv32e40p/03_placement.design'. (DMM-116)
+Design 'cv32e40p_top' was successfully linked.
+1
+Information: There are no relative placement groups in the design. (NDMUI-173)
+Information: Timer using 1 threads
+Timing Update Started(Full_timing_update) : updateCount: 1 / Mem-peak : 546 MB / Date: Thu Dec 17 16:36:11 2026
+
+Timing Update Completed: Mem-peak: 562 MB / Date: Thu Dec 17 16:36:12 2026
+
+1
+1
+
+  *** EMS Message summary ***
+  ----------------------------------------------------------------------------------------------------
+  Rule         Type   Count      Message
+  ----------------------------------------------------------------------------------------------------
+  DFT-011      Info   1          The design has no scan chain defined in the scandef.
+  DMM-118      Info   1          Mismatch type %mmtype is detected on object type %objtype at obj...
+  TCK-001      Warn   2          The reported endpoint '%endpoint' is unconstrained. Reason: '%re...
+  ----------------------------------------------------------------------------------------------------
+  Total 4 EMS messages : 0 errors, 2 warnings, 2 info.
+  ----------------------------------------------------------------------------------------------------
+
+  *** Non-EMS message summary *** 
+  ----------------------------------------------------------------------------------------------------
+   Rule         Type   Count      Message
+  ----------------------------------------------------------------------------------------------------
+       DMM-116   Info          1 Total %d mismatches are found on block '%s'.
+     NDMUI-173   Info          1 There are no relative placement groups in the design.
+       PVT-032   Info          3 Corner %s: no PVT mismatches.
+  ----------------------------------------------------------------------------------------------------
+  Total 5 non-EMS messages : 0 errors, 0 warnings, 5 info.
+  ----------------------------------------------------------------------------------------------------

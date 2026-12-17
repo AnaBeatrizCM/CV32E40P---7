@@ -1,0 +1,287 @@
+****************************************
+Report : constraint
+        -all_violators
+Design : cv32e40p_top
+Version: X-2025.06-SP3
+Date   : Thu Dec 17 17:00:54 2026
+****************************************
+
+   late_timing
+   -----------
+
+Endpoint                         Path Delay     Path Required       CRP    Slack Group    Scenario
+----------------------------------------------------------------------------------------------------------
+No paths.
+
+   early_timing
+   -----------
+
+Endpoint                         Path Delay     Path Required       CRP    Slack Group    Scenario
+----------------------------------------------------------------------------------------------------------
+No paths.
+
+   Mode: func Corner: corner_ff
+   Scenario: func_ff
+  ---------------------------------------------------------------------------
+   Number of max_transition violation(s): 0
+
+   Mode: func Corner: corner_ss
+   Scenario: func_ss
+  ---------------------------------------------------------------------------
+   Number of max_transition violation(s): 0
+
+   Mode: func Corner: corner_tt
+   Scenario: func_tt
+  ---------------------------------------------------------------------------
+   Number of max_transition violation(s): 0
+
+   Mode: func Corner: corner_ff
+   Scenario: func_ff
+   max_capacitance                                                             
+                             Required        Actual                            
+   Net                      Capacitance    Capacitance       Slack  Violation  
+  ---------------------------------------------------------------------------
+   instr_addr_o[28]         16.000000      26.103575      -10.103574
+                                                                    (VIOLATED) 
+     PIN : core_i/ctmi_33616/Y
+                            16.000000      26.103575      -10.103574
+                                                                    (VIOLATED) 
+
+   instr_addr_o[30]         16.000000      25.980337      -9.980336 (VIOLATED) 
+     PIN : core_i/ctmi_33614/Y
+                            16.000000      25.980337      -9.980336 (VIOLATED) 
+
+   instr_addr_o[29]         16.000000      25.690279      -9.690279 (VIOLATED) 
+     PIN : core_i/ctmi_33615/Y
+                            16.000000      25.690279      -9.690279 (VIOLATED) 
+
+   debug_running_o          8.000000       17.682293      -9.682293 (VIOLATED) 
+     PIN : core_i/id_stage_i/controller_i/debug_fsm_cs_reg[1]/Q
+                            8.000000       17.682293      -9.682293 (VIOLATED) 
+
+   instr_addr_o[31]         16.000000      24.802387      -8.802386 (VIOLATED) 
+     PIN : core_i/A6244/Y   16.000000      24.802387      -8.802386 (VIOLATED) 
+
+   instr_addr_o[10]         16.000000      21.776239      -5.776237 (VIOLATED) 
+     PIN : core_i/ctmi_33634/Y
+                            16.000000      21.776239      -5.776237 (VIOLATED) 
+
+   instr_addr_o[11]         16.000000      21.523840      -5.523840 (VIOLATED) 
+     PIN : core_i/ctmi_33633/Y
+                            16.000000      21.523840      -5.523840 (VIOLATED) 
+
+   instr_addr_o[12]         16.000000      20.955212      -4.955212 (VIOLATED) 
+     PIN : core_i/ctmi_33632/Y
+                            16.000000      20.955212      -4.955212 (VIOLATED) 
+
+   instr_addr_o[3]          16.000000      20.241896      -4.241895 (VIOLATED) 
+     PIN : core_i/ctmi_33641/Y
+                            16.000000      20.241896      -4.241895 (VIOLATED) 
+
+   data_we_o                8.000000       9.232378       -1.232377 (VIOLATED) 
+     PIN : core_i/id_stage_i/data_we_ex_o_reg/Q
+                            8.000000       9.232378       -1.232377 (VIOLATED) 
+
+   core_i/ex_stage_i/mult_i/N1220
+                            16.000000      16.028618      -0.028618 (VIOLATED) 
+     PIN : core_i/ex_stage_i/mult_i/A4927/Y
+                            16.000000      16.028618      -0.028618 (VIOLATED) 
+
+  ---------------------------------------------------------------------------
+   Number of max_capacitance violation(s): 11
+
+   Mode: func Corner: corner_ss
+   Scenario: func_ss
+   max_capacitance                                                             
+                             Required        Actual                            
+   Net                      Capacitance    Capacitance       Slack  Violation  
+  ---------------------------------------------------------------------------
+   instr_addr_o[28]         16.000000      29.650953      -13.650952
+                                                                    (VIOLATED) 
+     PIN : core_i/ctmi_33616/Y
+                            16.000000      29.650953      -13.650952
+                                                                    (VIOLATED) 
+
+   instr_addr_o[30]         16.000000      29.496387      -13.496386
+                                                                    (VIOLATED) 
+     PIN : core_i/ctmi_33614/Y
+                            16.000000      29.496387      -13.496386
+                                                                    (VIOLATED) 
+
+   instr_addr_o[29]         16.000000      29.163206      -13.163205
+                                                                    (VIOLATED) 
+     PIN : core_i/ctmi_33615/Y
+                            16.000000      29.163206      -13.163205
+                                                                    (VIOLATED) 
+
+   instr_addr_o[31]         16.000000      28.125778      -12.125777
+                                                                    (VIOLATED) 
+     PIN : core_i/A6244/Y   16.000000      28.125778      -12.125777
+                                                                    (VIOLATED) 
+
+   debug_running_o          8.000000       19.963589      -11.963588
+                                                                    (VIOLATED) 
+     PIN : core_i/id_stage_i/controller_i/debug_fsm_cs_reg[1]/Q
+                            8.000000       19.963589      -11.963588
+                                                                    (VIOLATED) 
+
+   instr_addr_o[10]         16.000000      24.611210      -8.611210 (VIOLATED) 
+     PIN : core_i/ctmi_33634/Y
+                            16.000000      24.611210      -8.611210 (VIOLATED) 
+
+   instr_addr_o[11]         16.000000      24.313904      -8.313904 (VIOLATED) 
+     PIN : core_i/ctmi_33633/Y
+                            16.000000      24.313904      -8.313904 (VIOLATED) 
+
+   instr_addr_o[12]         16.000000      23.709915      -7.709915 (VIOLATED) 
+     PIN : core_i/ctmi_33632/Y
+                            16.000000      23.709915      -7.709915 (VIOLATED) 
+
+   instr_addr_o[3]          16.000000      22.883572      -6.883571 (VIOLATED) 
+     PIN : core_i/ctmi_33641/Y
+                            16.000000      22.883572      -6.883571 (VIOLATED) 
+
+   data_we_o                8.000000       10.504094      -2.504094 (VIOLATED) 
+     PIN : core_i/id_stage_i/data_we_ex_o_reg/Q
+                            8.000000       10.504094      -2.504094 (VIOLATED) 
+
+   core_i/ex_stage_i/mult_i/N1220
+                            16.000000      17.018456      -1.018455 (VIOLATED) 
+     PIN : core_i/ex_stage_i/mult_i/A4927/Y
+                            16.000000      17.018456      -1.018455 (VIOLATED) 
+
+   core_i/id_stage_i/N876   8.000000       8.696280       -0.696280 (VIOLATED) 
+     PIN : core_i/id_stage_i/A4243/Y
+                            8.000000       8.696280       -0.696280 (VIOLATED) 
+
+   core_i/HFSNET_521        16.000000      16.158867      -0.158867 (VIOLATED) 
+     PIN : core_i/HFSINV_827_7576/Y
+                            16.000000      16.158867      -0.158867 (VIOLATED) 
+
+   core_i/ctmn_25815        32.000000      32.127651      -0.127651 (VIOLATED) 
+     PIN : core_i/ctmi_30521/Y
+                            32.000000      32.127651      -0.127651 (VIOLATED) 
+
+   core_i/N2701             8.000000       8.022358       -0.022357 (VIOLATED) 
+     PIN : core_i/A6254/Y   8.000000       8.022358       -0.022357 (VIOLATED) 
+
+   core_i/ex_stage_i/regfile_waddr_lsu[0]
+                            8.000000       8.019293       -0.019292 (VIOLATED) 
+     PIN : core_i/ex_stage_i/regfile_waddr_lsu_reg[0]/Q
+                            8.000000       8.019293       -0.019292 (VIOLATED) 
+
+   core_i/regfile_waddr_ex[2]
+                            8.000000       8.013225       -0.013224 (VIOLATED) 
+     PIN : core_i/id_stage_i/regfile_waddr_ex_o_reg[2]/Q
+                            8.000000       8.013225       -0.013224 (VIOLATED) 
+
+   core_i/pc_if[20]         8.000000       8.002494       -0.002493 (VIOLATED) 
+     PIN : core_i/if_stage_i/aligner_i/pc_q_reg[20]/Q
+                            8.000000       8.002494       -0.002493 (VIOLATED) 
+
+  ---------------------------------------------------------------------------
+   Number of max_capacitance violation(s): 18
+
+   Mode: func Corner: corner_tt
+   Scenario: func_tt
+   max_capacitance                                                             
+                             Required        Actual                            
+   Net                      Capacitance    Capacitance       Slack  Violation  
+  ---------------------------------------------------------------------------
+   instr_addr_o[28]         16.000000      28.332396      -12.332395
+                                                                    (VIOLATED) 
+     PIN : core_i/ctmi_33616/Y
+                            16.000000      28.332396      -12.332395
+                                                                    (VIOLATED) 
+
+   instr_addr_o[30]         16.000000      28.191465      -12.191465
+                                                                    (VIOLATED) 
+     PIN : core_i/ctmi_33614/Y
+                            16.000000      28.191465      -12.191465
+                                                                    (VIOLATED) 
+
+   instr_addr_o[29]         16.000000      27.889057      -11.889057
+                                                                    (VIOLATED) 
+     PIN : core_i/ctmi_33615/Y
+                            16.000000      27.889057      -11.889057
+                                                                    (VIOLATED) 
+
+   debug_running_o          8.000000       19.184349      -11.184349
+                                                                    (VIOLATED) 
+     PIN : core_i/id_stage_i/controller_i/debug_fsm_cs_reg[1]/Q
+                            8.000000       19.184349      -11.184349
+                                                                    (VIOLATED) 
+
+   instr_addr_o[31]         16.000000      26.933071      -10.933069
+                                                                    (VIOLATED) 
+     PIN : core_i/A6244/Y   16.000000      26.933071      -10.933069
+                                                                    (VIOLATED) 
+
+   instr_addr_o[10]         16.000000      23.652353      -7.652352 (VIOLATED) 
+     PIN : core_i/ctmi_33634/Y
+                            16.000000      23.652353      -7.652352 (VIOLATED) 
+
+   instr_addr_o[11]         16.000000      23.361082      -7.361081 (VIOLATED) 
+     PIN : core_i/ctmi_33633/Y
+                            16.000000      23.361082      -7.361081 (VIOLATED) 
+
+   instr_addr_o[12]         16.000000      22.754673      -6.754672 (VIOLATED) 
+     PIN : core_i/ctmi_33632/Y
+                            16.000000      22.754673      -6.754672 (VIOLATED) 
+
+   instr_addr_o[3]          16.000000      21.992270      -5.992269 (VIOLATED) 
+     PIN : core_i/ctmi_33641/Y
+                            16.000000      21.992270      -5.992269 (VIOLATED) 
+
+   data_we_o                8.000000       10.000131      -2.000131 (VIOLATED) 
+     PIN : core_i/id_stage_i/data_we_ex_o_reg/Q
+                            8.000000       10.000131      -2.000131 (VIOLATED) 
+
+   core_i/ex_stage_i/mult_i/N1220
+                            16.000000      16.613028      -0.613026 (VIOLATED) 
+     PIN : core_i/ex_stage_i/mult_i/A4927/Y
+                            16.000000      16.613028      -0.613026 (VIOLATED) 
+
+   core_i/id_stage_i/N876   8.000000       8.332649       -0.332649 (VIOLATED) 
+     PIN : core_i/id_stage_i/A4243/Y
+                            8.000000       8.332649       -0.332649 (VIOLATED) 
+
+  ---------------------------------------------------------------------------
+   Number of max_capacitance violation(s): 12
+
+
+   Mode: func Corner: corner_ff
+   Scenario: func_ff
+  ---------------------------------------------------------------------------
+   Number of min_capacitance violation(s): 0
+
+   Mode: func Corner: corner_ss
+   Scenario: func_ss
+  ---------------------------------------------------------------------------
+   Number of min_capacitance violation(s): 0
+
+   Mode: func Corner: corner_tt
+   Scenario: func_tt
+  ---------------------------------------------------------------------------
+   Number of min_capacitance violation(s): 0
+
+  Mode: func
+  Corner: corner_ff
+  Scenario: func_ff
+
+  ---------------------------------------------------------------------------
+   Number of min_pulse_width violation(s): 0
+  Mode: func
+  Corner: corner_ss
+  Scenario: func_ss
+
+  ---------------------------------------------------------------------------
+   Number of min_pulse_width violation(s): 0
+  Mode: func
+  Corner: corner_tt
+  Scenario: func_tt
+
+  ---------------------------------------------------------------------------
+   Number of min_pulse_width violation(s): 0
+   Total number of violation(s): 41
+1

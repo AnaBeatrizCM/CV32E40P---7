@@ -1,0 +1,1337 @@
+****************************************
+ Report : check_design
+ Options: { analyze_design_violations block_ready_for_top cts_qor design_states dp_floorplan_rules dp_pre_block_shaping dp_pre_budgeting dp_pre_clock_trunk_planning dp_pre_create_placement_abstract dp_pre_create_timing_abstract dp_pre_floorplan dp_pre_macro_placement dp_pre_pin_placement dp_pre_power_insertion dp_pre_push_down dp_pre_timing_estimation feedthroughs finfet_grid hier_pre_compile hier_timing mib_alignment netlist physical_constraints pin_placement clock_trees design_mismatch hier_pre_clock_tree legality mv_design scan_chain timing design_mismatch hier_pre_placement mv_design rp_constraints scan_chain timing routes safety_status unbound 3d_netlist }
+ Design : cv32e40p_top
+ Version: X-2025.06-SP3
+ Date   : Thu Dec 17 16:57:43 2026
+****************************************
+
+Running atomic-check 'analyze_design_violations'
+Information: Starting 'analyze_design_violations' (FLW-8000)
+Information: Time: 2026-12-17 16:57:43 / Session:  00:28:14 / Command:  00:00:00 / CPU:  00:00:00 / Memory: 1279 MB (FLW-8100)
+Information: The command 'analyze_design_violations' cleared the undo history. (UNDO-016)
+
+****************************************
+Report : Violation analysis
+Design : cv32e40p_top
+Block  : cv32e40p.dlib:cv32e40p/03_placement.design
+Version: X-2025.06-SP3
+Date   : Thu Dec 17 16:57:43 2026
+****************************************
+
+START_CMD: analyze_design_violations CPU:    121 s ( 0.03 hr) ELAPSE:   1694 s ( 0.47 hr) MEM-PEAK:  1278 Mb Thu Dec 17 16:57:43 2026
+Information: The stitching and editing of coupling caps is turned OFF for design 'cv32e40p.dlib:cv32e40p/03_placement.design'. (TIM-125)
+Information: Design Average RC for design cv32e40p  (NEX-011)
+Information: r = 1.785872 ohm/um, via_r = 0.483856 ohm/cut, c = 0.082127 ff/um, cc = 0.000000 ff/um (X dir) (NEX-017)
+Information: r = 1.785715 ohm/um, via_r = 0.600347 ohm/cut, c = 0.097856 ff/um, cc = 0.000000 ff/um (Y dir) (NEX-017)
+Number of Site types in the design = 1
+Setting up Chip Core
+Chip Core shape: (10000 10000) (2534720 2534720)
+Number of VARs = 1
+Number of unique PDs = 1
+Number of Power Domains = 1
+Number of Voltage Areas = 1
+Number of supply Nets = 2
+Number of used supplies = 0
+Blocked VAs: 
+Information: Initializing classic cellmap without advanced rules enabled and without PDC enabled
+Information: The following app options are used in cellmap
+        place.legalize.enable_color_aware_placement : false
+        place.legalize.use_nll_query_cm : false
+        place.legalize.enable_advanced_legalizer : false
+        place.legalize.enable_prerouted_net_check : true
+        place.legalize.enable_advanced_prerouted_net_check : false
+        place.legalize.always_continue : true
+        place.legalize.limit_legality_checks : false
+        place.common.pnet_aware_density : 1.0000
+        place.common.pnet_aware_min_width : 0.0000
+        place.common.pnet_aware_layers : {}
+        place.common.use_placement_model : false
+        place.common.enable_advanced_placement_model : true
+        cts.placement.cell_spacing_rule_style : maximum
+Total 0.0166 seconds to build cellmap data
+INFO: creating 31(r) x 31(c) GridCells YDim 8.36 XDim 8.36
+INFO: number of GridCells (cv32e40p/03_placement): 961
+INFO: creating 31(r) x 31(c) GridCells YDim 8.36 XDim 8.36
+INFO: number of GridCells (cv32e40p/03_placement): 961
+Total 0.0573 seconds to load 12308 cell instances into cellmap
+Moveable cells: 12308; Application fixed cells: 0; Macro cells: 0; User fixed cells: 0
+Average cell width 2.2562, cell height 1.6720, cell area 3.7723 for total 12308 placed and application fixed cells
+Design utilization is 0.728401
+Information: The RC mode used is VR for design 'cv32e40p_top'. (NEX-022)
+Information: Update timing completed net estimation for all the timing graph nets (TIM-111)
+Information: Net estimation statistics: timing graph nets = 13442, routed nets = 0, across physical hierarchy nets = 0, parasitics cached nets = 13442, delay annotated nets = 0, parasitics annotated nets = 0, multi-voltage nets = 0. (TIM-112)
+
+  Start analyzing max_trans violations.
+
+  No max_trans violation is found.
+
+END_CMD: analyze_design_violations CPU:    122 s ( 0.03 hr) ELAPSE:   1696 s ( 0.47 hr) MEM-PEAK:  1278 Mb Thu Dec 17 16:57:44 2026
+Information: Ending   'analyze_design_violations' (FLW-8001)
+Information: Time: 2026-12-17 16:57:44 / Session:  00:28:16 / Command:  00:00:01 / CPU:  00:00:01 / Memory: 1279 MB (FLW-8100)
+Running atomic-check 'block_ready_for_top'
+1
+Running atomic-check 'cts_qor'
+Information: The value of option cts.compile.enable_cell_relocation has been overridden to "leaf_only" to support latency-driven placement. (CTS-973)
+Running atomic-check 'design_states'
+****************************************
+Report : check_design_states
+Design : cv32e40p_top
+Version: X-2025.06-SP3
+Date   : Thu Dec 17 16:57:45 2026
+****************************************
+
+Design is linked
+Design is 100.00% mapped
+1
+Running atomic-check 'dp_floorplan_rules'
+Start checking FinFet grid rule ...
+Warning: Design 'cv32e40p/03_placement' does not have FinFET grid. (DPCHK-008)
+End checking FinFet grid rule
+
+Start checking macro spacing rule ...
+****************************************
+Report : report_placement
+Design : cv32e40p_top
+Version: X-2025.06-SP3
+Date   : Thu Dec 17 16:57:45 2026
+****************************************
+  ==================
+  Note: Including violations of fixed cells or between fixed pairs of cells. 
+        To ignore violations of / between fixed cells, enable -ignore_fixed. 
+  ==================
+
+  Macro spacing rule violation report
+  =======================================
+  ---------------------------------------
+  Total macro spacing rule violations: 0
+
+Information: Default error view cv32e40p_dpplace.err is created in GUI error browser. (DPP-054)
+End checking macro spacing rule
+
+Start checking segment parity rule ...
+Warning: Cannot get technology node for current design, segment parity will not be checked.
+End checking segment parity rule
+
+1
+Running atomic-check 'dp_pre_block_shaping'
+Start checking preparation for block shaping ...
+Warning: Found no block voltage area or power domain for shaping (DPP-441)
+End checking preparation for block shaping.
+
+1
+Running atomic-check 'dp_pre_budgeting'
+Start checking preparation for budgeting ...
+No editable block found.
+Warning: The design has no estimated corner. (ABS-332)
+End checking preparation for budgeting.
+
+1
+Running atomic-check 'dp_pre_clock_trunk_planning'
+Start checking pre clock trunk planning ...
+Information: The value of option cts.compile.enable_cell_relocation has been overridden to "leaf_only" to support latency-driven placement. (CTS-973)
+Warning: CTS_CONSTRAINT file specification for block cv32e40p is missing from set_constraint_mapping_file. (CTP-064)
+End checking pre clock trunk planning.
+
+1
+Running atomic-check 'dp_pre_create_placement_abstract'
+Start checking preparation for create placement abstract ...
+Warning: There is no constraint mapping file for the design. (ABS-271)
+End checking preparation for create placement abstract.
+
+1
+Running atomic-check 'dp_pre_create_timing_abstract'
+Start checking preparation for create timing abstract ...
+Warning: There is no constraint mapping file for the design. (ABS-271)
+End checking preparation for create timing abstract.
+
+1
+Running atomic-check 'dp_pre_floorplan'
+Start checking preparation for floorplan ...
+End checking preparation for floorplan.
+
+1
+Running atomic-check 'dp_pre_macro_placement'
+Start checking preparation for macro placement ...
+
+  I/O orientation violations report
+  ===================================
+  ------------------------------------------------------
+  Total number of I/O orientation violations: 0
+
+  block orientation violations report
+  ===================================
+  ------------------------------------------------------
+  Total number of block orientation violations: 0
+End checking preparation for macro placement.
+
+1
+Running atomic-check 'dp_pre_pin_placement'
+Start checking for pin placement ...
+-------------------- Start Of Pin Constraints Check --------------------
+
+Checking for Pin Constraints
+Warning: Didn't find any enabled planning block for place_pins. (DPPA-268)
+-------------------- Start Of MIB Pin Placement Check --------------------
+
+Checking for MIB Pin Placement
+Warning: Didn't find any enabled planning block for check_mib_for_pin_placement. (DPPA-268)
+-------------------- Start Of Swapped Connection Check --------------------
+
+Checking for Swapped Connections
+
+--------------------- End Of Swapped Connection Check ---------------------
+
+-------------------- Start Of Top Level Terminal Check --------------------
+
+MIBs absent, not checking top level terminals.
+--------------------- End Of Top Level Terminal Check ---------------------
+
+-------------------- Start Of Logical Asymmetry Check ---------------------
+
+MIBs absent, not checking for asymmetrical connections.
+--------------------- End Of Logical Asymmetry Check ----------------------
+
+-------------------- End Of MIB Pin Placement Check --------------------
+
+-------------------- Start of Pre Pin Placement Check --------------------
+
+      ************** Start of Block Pin Check **************      
+
+Warning: Didn't find any enabled planning block for check_pre_pin_placement. (DPPA-268)
+0 total number of edges loaded
+0 total number of pre-routes loaded
+0 total number of vias loaded
+----------------------- Start Of Off Edge Pin Check -----------------------
+------------------------ End Of Off Edge Pin Check ------------------------
+
+------------------ Start Of Potential Unalignment Check -------------------
+------------------- End Of Potential Unalignment Check --------------------
+
+----------------------- Start Of Pin Blockage Check -----------------------
+------------------------ End Of Pin Blockage Check ------------------------
+
+-------------------- Start Of Pin Corner KeepOut Check --------------------
+--------------------- End Of Pin Corner KeepOut Check ---------------------
+
+------------------- Start Of Pin Pre-Route Short Check --------------------
+-------------------- End Of Pin Pre-Route Short Check ---------------------
+
+---------------------- Start Of Route Corridor Check ----------------------
+----------------------- End Of Route Corridor Check -----------------------
+
+---------------------- Start Of Bad Constraint Check ----------------------
+----------------------- End Of Bad Constraint Check -----------------------
+
+------------------------ Start Of Bad Tracks Check ------------------------
+------------------------- End Of Bad Tracks Check -------------------------
+
+-------------------- Start Of Ambiguous Bundles Check ---------------------
+--------------------- End Of Ambiguous Bundles Check ----------------------
+
+-------------------- Start Of Bad Block Boundary Check --------------------
+--------------------- End Of Bad Block Boundary Check ---------------------
+
+------------------- Start Of Fixed Pin Alignment Check --------------------
+All numbers cited pertain only to two-connection nets with at least one block connection
+0 total two-connection nets
+0 alignable two-connection nets (0 non-blocked)
+0 unaligned alignable two-connection nets (0 non-blocked)
+0 unaligned unalignable two-connection nets
+0 aligned two-connection nets on different metal layers
+0 aligned two-connection nets on different metal layers (block-block)
+************************* total unaligned nets ***********************
+
+-------------------- End Of Fixed Pin Alignment Check ---------------------
+
+------------------------ Start Of Pin Guide Check -------------------------
+------------------------- End Of Pin Guide Check --------------------------
+
+------------------------ Start Of Pin Short Check -------------------------
+------------------------- End Of Pin Short Check --------------------------
+
+No violation has been found
+      ************** End of Block Pin Check **************      
+
+      ************** Start of TOP Port Check **************      
+
+4 total number of edges loaded
+315 total number of pre-routes loaded
+963 total number of vias loaded
+80 total number of redundant pre-route shapes
+----------------------- Start Of Off Edge Pin Check -----------------------
+------------------------ End Of Off Edge Pin Check ------------------------
+
+---------------------- Start Of Bad Constraint Check ----------------------
+----------------------- End Of Bad Constraint Check -----------------------
+
+------------------------ Start Of Bad Tracks Check ------------------------
+------------------------- End Of Bad Tracks Check -------------------------
+
+-------------------- Start Of Ambiguous Bundles Check ---------------------
+--------------------- End Of Ambiguous Bundles Check ----------------------
+
+-------------------- Start Of Bad Block Boundary Check --------------------
+Warning: Detected dimension mismatch between the boundary and bbox, for block cv32e40p/03_placement in design view. At least one side the block bbox cannot be touched by the block boundary. (DPPA-475)
+--------------------- End Of Bad Block Boundary Check ---------------------
+
+      ************** End of TOP Port Check **************      
+
+-------------------- End of Pre Pin Placement Check --------------------
+
+End checking for pin placement
+
+1
+Running atomic-check 'dp_pre_power_insertion'
+Start checking preparation for power insertion ...
+End checking preparation for power insertion.
+
+1
+Running atomic-check 'dp_pre_push_down'
+Start checking mib alignment before push down ...
+Warning: There are either no MIBs in the design or all MIB blocks are marked un-editable. (MIB-001)
+End checking mib alignment before push down
+
+1
+Running atomic-check 'dp_pre_timing_estimation'
+Start checking preparation for timing estimation ...
+No editable block found.
+End checking preparation for timing estimation.
+
+1
+Running atomic-check 'feedthroughs'
+Warning: Didn't find any enabled planning block for check_feedthroughs. (DPPA-268)
+
+Reporting All Feedthroughs
+Overall runtime: 0.001u 0.000s 0:00.00e 101.5%
+Running atomic-check 'finfet_grid'
+Warning: Design 'cv32e40p/03_placement' does not have FinFET grid. (DPCHK-008)
+1
+Running atomic-check 'hier_pre_compile'
+1
+Running atomic-check 'hier_timing'
+1
+Running atomic-check 'mib_alignment'
+Warning: There are either no MIBs in the design or all MIB blocks are marked un-editable. (MIB-001)
+Running atomic-check 'netlist'
+****************************************
+Report : check_netlist
+        -cells
+        -nets
+        -ports
+Design : cv32e40p_top
+Version: X-2025.06-SP3
+Date   : Thu Dec 17 16:57:45 2026
+****************************************
+1
+Running atomic-check 'physical_constraints'
+****************************************
+Report : check_physical_constraints
+Design : cv32e40p_top
+Version: X-2025.06-SP3
+Date   : Thu Dec 17 16:57:45 2026
+****************************************
+Warning: Port 'clk_i' is not placed. (DCHK-048)
+Warning: Port 'pulp_clock_en_i' is not placed. (DCHK-048)
+Warning: Port 'boot_addr_i[1]' is not placed. (DCHK-048)
+Warning: Port 'boot_addr_i[0]' is not placed. (DCHK-048)
+Warning: Port 'mtvec_addr_i[28]' is not placed. (DCHK-048)
+Warning: Port 'mtvec_addr_i[18]' is not placed. (DCHK-048)
+Warning: Port 'mtvec_addr_i[7]' is not placed. (DCHK-048)
+Warning: Port 'mtvec_addr_i[6]' is not placed. (DCHK-048)
+Warning: Port 'mtvec_addr_i[5]' is not placed. (DCHK-048)
+Warning: Port 'mtvec_addr_i[4]' is not placed. (DCHK-048)
+Warning: Port 'mtvec_addr_i[3]' is not placed. (DCHK-048)
+Warning: Port 'mtvec_addr_i[2]' is not placed. (DCHK-048)
+Warning: Port 'mtvec_addr_i[1]' is not placed. (DCHK-048)
+Warning: Port 'mtvec_addr_i[0]' is not placed. (DCHK-048)
+Warning: Port 'dm_halt_addr_i[1]' is not placed. (DCHK-048)
+Warning: Port 'dm_halt_addr_i[0]' is not placed. (DCHK-048)
+Warning: Port 'dm_exception_addr_i[1]' is not placed. (DCHK-048)
+Warning: Port 'dm_exception_addr_i[0]' is not placed. (DCHK-048)
+Warning: Port 'instr_req_o' is not placed. (DCHK-048)
+Warning: Port 'instr_gnt_i' is not placed. (DCHK-048)
+Warning: Port 'instr_addr_o[31]' is not placed. (DCHK-048)
+Warning: Port 'instr_addr_o[30]' is not placed. (DCHK-048)
+Warning: Port 'instr_addr_o[29]' is not placed. (DCHK-048)
+Warning: Port 'instr_addr_o[28]' is not placed. (DCHK-048)
+Warning: Port 'instr_addr_o[12]' is not placed. (DCHK-048)
+Warning: Port 'instr_addr_o[11]' is not placed. (DCHK-048)
+Warning: Port 'instr_addr_o[10]' is not placed. (DCHK-048)
+Warning: Port 'instr_addr_o[3]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[31]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[29]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[28]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[27]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[26]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[25]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[24]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[21]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[20]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[19]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[17]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[14]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[12]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[10]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[9]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[8]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[7]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[6]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[4]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[1]' is not placed. (DCHK-048)
+Warning: Port 'instr_rdata_i[0]' is not placed. (DCHK-048)
+Warning: Port 'data_gnt_i' is not placed. (DCHK-048)
+Warning: Port 'data_rvalid_i' is not placed. (DCHK-048)
+Warning: Port 'data_we_o' is not placed. (DCHK-048)
+Warning: Port 'data_addr_o[30]' is not placed. (DCHK-048)
+Warning: Port 'data_addr_o[29]' is not placed. (DCHK-048)
+Warning: Port 'data_addr_o[28]' is not placed. (DCHK-048)
+Warning: Port 'data_addr_o[25]' is not placed. (DCHK-048)
+Warning: Port 'data_addr_o[24]' is not placed. (DCHK-048)
+Warning: Port 'data_addr_o[22]' is not placed. (DCHK-048)
+Warning: Port 'data_addr_o[21]' is not placed. (DCHK-048)
+Warning: Port 'data_addr_o[20]' is not placed. (DCHK-048)
+Warning: Port 'data_addr_o[19]' is not placed. (DCHK-048)
+Warning: Port 'data_addr_o[8]' is not placed. (DCHK-048)
+Warning: Port 'data_addr_o[7]' is not placed. (DCHK-048)
+Warning: Port 'data_addr_o[4]' is not placed. (DCHK-048)
+Warning: Port 'data_addr_o[3]' is not placed. (DCHK-048)
+Warning: Port 'data_addr_o[2]' is not placed. (DCHK-048)
+Warning: Port 'data_addr_o[1]' is not placed. (DCHK-048)
+Warning: Port 'data_addr_o[0]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[31]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[30]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[29]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[28]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[27]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[26]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[25]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[24]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[23]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[22]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[21]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[20]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[19]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[18]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[17]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[15]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[14]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[12]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[11]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[10]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[9]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[7]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[6]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[2]' is not placed. (DCHK-048)
+Warning: Port 'data_wdata_o[1]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[31]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[30]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[28]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[27]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[26]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[24]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[23]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[21]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[20]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[19]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[18]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[17]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[16]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[15]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[13]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[12]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[11]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[10]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[9]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[8]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[7]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[6]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[5]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[4]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[3]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[2]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[1]' is not placed. (DCHK-048)
+Warning: Port 'data_rdata_i[0]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[31]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[30]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[29]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[28]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[27]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[26]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[25]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[24]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[23]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[22]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[20]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[19]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[18]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[17]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[16]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[15]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[14]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[13]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[12]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[11]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[10]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[9]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[8]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[7]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[6]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[5]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[4]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[3]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[2]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[1]' is not placed. (DCHK-048)
+Warning: Port 'irq_i[0]' is not placed. (DCHK-048)
+Warning: Port 'irq_ack_o' is not placed. (DCHK-048)
+Warning: Port 'irq_id_o[4]' is not placed. (DCHK-048)
+Warning: Port 'irq_id_o[3]' is not placed. (DCHK-048)
+Warning: Port 'irq_id_o[2]' is not placed. (DCHK-048)
+Warning: Port 'irq_id_o[1]' is not placed. (DCHK-048)
+Warning: Port 'irq_id_o[0]' is not placed. (DCHK-048)
+Warning: Port 'debug_req_i' is not placed. (DCHK-048)
+Warning: Port 'debug_running_o' is not placed. (DCHK-048)
+Warning: Port 'core_sleep_o' is not placed. (DCHK-048)
+Warning: Port 'VDD' is not placed. (DCHK-048)
+Warning: Port 'VSS' is not placed. (DCHK-048)
+1
+Running atomic-check 'pin_placement'
+Warning: Didn't find any enabled planning block for check_pin_placement. (DPPA-268)
+0 total number of pre-routes loaded
+0 total number of vias loaded
+0 total number of edges loaded
+----------------------- Start Of Missing Pin Check ------------------------
+------------------------ End Of Missing Pin Check -------------------------
+
+-------------------- Start Of Technology Spacing Check --------------------
+--------------------- End Of Technology Spacing Check ---------------------
+
+------------------------ Start Of Pin Short Check -------------------------
+------------------------- End Of Pin Short Check --------------------------
+
+No violation has been found
+***Summary***
+---------------------------------------------------------------------------
+Type of Violation        |                                            Count
+-------------------------+-------------------------------------------------
+Missing Pins             |                                               0
+Pin Short                |                                               0
+Technology Spacing       |                                               0
+-------------------------+-------------------------------------------------
+Total Violations         |                                               0
+---------------------------------------------------------------------------
+Running atomic-check 'clock_trees'
+Information: The value of option cts.compile.enable_cell_relocation has been overridden to "leaf_only" to support latency-driven placement. (CTS-973)
+Information: CTS will work on the following scenarios. (CTS-101)
+   func_ff	(Mode: func; Corner: corner_ff)
+   func_ss	(Mode: func; Corner: corner_ss)
+   func_tt	(Mode: func; Corner: corner_tt)
+Information: CTS will work on all clocks in active scenarios, including 1 master clocks and 0 generated clocks. (CTS-107)
+Output units used in this log:
+   Time        : 1.00ns
+   Resistance  : 1.00MOhm
+   Capacitance : 1.00fF
+   Power       : 1.00pW
+   Length      : 1.00um
+Information: Clock derating is disabled
+
+CTS related app options set by user:
+   cts.common.enable_ndr_enhancement = 1
+   cts.optimize.honor_max_net_length = true
+   cts.optimize.patch_route_keep_topology = 1
+   cts.optimize.problem_generator_enhancement_revision = 1
+   cts.optimize.respect_preserved_hier_port = true
+
+
+Start Auto-Exception Derivations ...
+ No internal pin was found.
+ No conflict pin was found.
+Skip checking the lib cells with low pass rates since analyze_lib_cell_placement does not calculate a pass rate for any buffer/inverter lib cell.
+****************************************
+Report : check_clock_tree
+Design : cv32e40p_top
+Version: X-2025.06-SP3
+Date   : Thu Dec 17 16:57:45 2026
+****************************************
+
+=================================================
+Summary
+=================================================
+
+Tag           Count     Solution  Description
+--------------------------------------------------------------------------------
+
+---------------------------------------------
+       Clock Definitions & Propagation
+---------------------------------------------
+CTS-002       0         None      There are active CTS scenarios with no clock definition.
+CTS-004       0         None      There are generated clocks that cannot be reached by their master clock.
+CTS-005       0         None      Generated clocks defined on bidirectional pins
+CTS-019       0         None      Clocks propagate to output ports
+CTS-905       0         None      There are clocks with no sinks
+CTS-906       0         None      There are sinks with no clock
+CTS-907       0         None      There are disabled timing arcs in the clock network
+
+---------------------------------------------
+               Reference Cells
+---------------------------------------------
+CTS-007       0         None      Failed to specify any clock buffers or inverters for CTS
+CTS-008       7         None      Clock reference cells have dont_touch or dont_use
+CTS-903       80        None      Cells instantiated in the clock network are not in the clock reference list
+CTS-904       7         None      Some clock reference cells have no LEQ cell specified for resizing
+CTS-077       0         None      The lib cells of low pass rates.
+
+---------------------------------------------
+               Skew Balancing
+---------------------------------------------
+CTS-006       0         None      Balancing conflicts exist between different clocks
+CTS-075       0         None      Explicit ignore pins have been collected by auto-exception.
+CTS-009       0         None      Cell instances in the clock tree have multiple conditional delay arcs between the same pins
+CTS-908       0         None      Large phase delay in abstracted sub-blocks
+CTS-910       0         None      Balance point constraints are defined downstream of another balance point or ignore point constraint
+CTS-911       0         None      Clock pins downstream of a balance point or ignore point have been added to a skew group
+CTS-913       0         None      Explicit ignore points have been added to a skew group, and will not be balanced
+CTS-917       0         None      Implicit ignore points have been added to a skew group, and will be balanced
+CTS-967       0         None      %s is sink for generated clock %s but pass through for master clock.
+CTS-074       0         None      The delay values of balance point at term '%s' and corner '%s' are wrong.
+
+---------------------------------------------
+                Multi-Voltage
+---------------------------------------------
+CTS-901       0         None      Clock nets have MV violations
+CTS-902       1         None      No AON (always-on) buffers or inverters available for CTS
+CTS-918       0         None      Voltage area blocked for buffering.
+
+---------------------------------------------
+    Capacitance & Transition Constraints
+---------------------------------------------
+CTS-909       0         None      set_load constraints detected in the clock tree
+CTS-912       0         None      set_load constraints on output clock ports exceed the max capacitance limit
+CTS-914       0         None      set_input_transition on clock ports exceeds the max transition limit
+CTS-915       0         None      Excessively small max capacitance constraints in the clock network
+CTS-916       0         None      Excessively small max transition constraints in the clock network
+
+---------------------------------------------
+                Other issues
+---------------------------------------------
+CTS-012       0         None      Nets in the clock network have a dont_touch constraint
+CTS-013       0         None      Cells in the clock network have a dont_touch constraint
+CTS-015       0         None      set_max_delay or set_min_delay constraints are defined in the clock network
+CTS-032       0         None      There are fixed routing shapes on the net '%s', so the  dont_touch flag is set on this net to prevent buffering.
+CTS-900       0         None      Clock routing rules are outside of allowable layers
+CTS-076       0         None      The restriction reason at a hier pin. This may cause qor problems.
+=================================================
+                     Details
+=================================================
+1
+Running atomic-check 'design_mismatch'
+****************************************
+Report : Data Mismatches
+Version: X-2025.06-SP3
+Date   : Thu Dec 17 16:57:45 2026
+****************************************
+
+==============================
+Design : cv32e40p
+==============================
+Mismatch Type                        Total Count   Repaired  Unrepaired
+--------------------------------------------------------------------------------
+layer_missing_prefer_direction       1             0         1
+1
+Running atomic-check 'hier_pre_clock_tree'
+1
+Running atomic-check 'legality'
+
+************************
+
+running check_legality
+
+Warning: Routing direction of metal layer PO is neither "horizontal" nor "vertical".  PDC checks will not be performed on this layer. (PDC-003)
+PDC app_options settings =========
+	place.legalize.enable_prerouted_net_check: 1
+	place.legalize.num_tracks_for_access_check: 1
+	place.legalize.use_eol_spacing_for_access_check: 0
+	place.legalize.allow_touch_track_for_access_check: 1
+	place.legalize.reduce_conservatism_in_eol_check: 0
+	place.legalize.preroute_shape_merge_distance: 0.0
+	place.legalize.enable_non_preferred_direction_span_check: 0
+
+Layer M1: cached 0 shapes out of 152 total shapes.
+Layer M2: cached 50 shapes out of 50 total shapes.
+Cached 5569 vias out of 11311 total vias.
+
+check_legality for block design cv32e40p_top ... 
+Information: Initializing classic cellmap without advanced rules enabled and without PDC enabled
+Information: The following app options are used in cellmap
+        place.legalize.enable_color_aware_placement : false
+        place.legalize.use_nll_query_cm : false
+        place.legalize.enable_advanced_legalizer : false
+        place.legalize.enable_prerouted_net_check : true
+        place.legalize.enable_advanced_prerouted_net_check : false
+        place.legalize.always_continue : true
+        place.legalize.limit_legality_checks : false
+        place.common.pnet_aware_density : 1.0000
+        place.common.pnet_aware_min_width : 0.0000
+        place.common.pnet_aware_layers : {}
+        place.common.use_placement_model : false
+        place.common.enable_advanced_placement_model : true
+        cts.placement.cell_spacing_rule_style : maximum
+Total 0.0166 seconds to build cellmap data
+Information: Creating classic rule checker.
+Warning: Routing direction of metal layer PO is neither "horizontal" nor "vertical".  PDC checks will not be performed on this layer. (PDC-003)
+=====> Processed 102 ref cells (8 fillers) from library
+Design has no advanced rules
+Checking legality
+Checking cell legality:
+0%....10%....20%....30%....40%....50%....60%....70%....80%....90%....100%
+Sorting rows.
+Checking spacing rule legality.
+0%....10%....20%....30%....40%....50%....60%....70%....80%....90%....100%
+Checking packing rule legality.
+
+
+****************************************
+  Report : Legality
+****************************************
+
+VIOLATIONS BY CATEGORY:
+   MOVABLE  APP-FIXED USER-FIXED  DESCRIPTION
+         0          0          0  Two objects overlap.
+         0          0          0  A cell violates a pnet.
+         0          0          0  A cell is illegal at a site.
+         0          0          0  A cell is not aligned with a site.
+         0          0          0  A cell has an illegal orientation.
+         0          0          0  A cell spacing rule is violated.
+         0          0          0  A layer rule is violated.
+         0          0          0  A cell is in the wrong region.
+         0          0          0  Two cells violate cts margins.
+         0          0          0  Two cells violate coloring.
+
+         0          0          0  TOTAL
+
+TOTAL 0 Violations.
+
+VIOLATIONS BY SUBCATEGORY:
+     MOVABLE  APP-FIXED USER-FIXED  DESCRIPTION
+
+         0          0          0    Two objects overlap.
+           0          0          0    Two cells overlap.
+           0          0          0    Two cells have overlapping keepout margins.
+           0          0          0    A cell overlaps a blockage.
+           0          0          0    A cell keepout margin overlaps a blockage.
+
+         0          0          0    A cell violates a pnet.
+
+         0          0          0    A cell is illegal at a site.
+           0          0          0    A cell violates pin-track alignment rules.
+           0          0          0    A cell is illegal at a site.
+           0          0          0    A cell violates legal index rule.
+           0          0          0    A cell has the wrong variant for its location.
+
+         0          0          0    A cell is not aligned with a site.
+           0          0          0    A cell is not aligned with the base site.
+           0          0          0    A cell is not aligned with an overlaid site.
+
+         0          0          0    A cell has an illegal orientation.
+
+         0          0          0    A cell spacing rule is violated.
+           0          0          0    A spacing rule is violated in a row.
+           0          0          0    A spacing rule is violated between adjacent rows.
+           0          0          0    A cell violates vertical abutment rule.
+           0          0          0    A cell violates metal spacing rule.
+
+         0          0          0    A layer rule is violated.
+           0          0          0    A layer VTH rule is violated.
+           0          0          0    A layer OD rule is violated.
+           0          0          0    A layer OD max-width rule is violated.
+           0          0          0    A layer ALL_OD corner rule is violated.
+           0          0          0    A layer max-vertical-length rule is violated.
+           0          0          0    A layer TPO rule is violated.
+           0          0          0    Filler cell insertion cannot satisfy layer rules.
+
+         0          0          0    A cell is in the wrong region.
+           0          0          0    A cell is outside its hard bound.
+           0          0          0    A cell is in the wrong voltage area.
+           0          0          0    A cell violates an exclusive movebound.
+
+         0          0          0    Two cells violate cts margins.
+
+         0          0          0    Two cells violate coloring.
+
+
+check_legality for block design cv32e40p_top succeeded!
+
+
+check_legality succeeded.
+
+**************************
+
+1
+Running atomic-check 'mv_design'
+1
+Running atomic-check 'scan_chain'
+Running atomic-check 'timing'
+1
+Running atomic-check 'design_mismatch'
+****************************************
+Report : Data Mismatches
+Version: X-2025.06-SP3
+Date   : Thu Dec 17 16:57:45 2026
+****************************************
+
+==============================
+Design : cv32e40p
+==============================
+Mismatch Type                        Total Count   Repaired  Unrepaired
+--------------------------------------------------------------------------------
+layer_missing_prefer_direction       1             0         1
+1
+Running atomic-check 'hier_pre_placement'
+1
+Running atomic-check 'mv_design'
+1
+Running atomic-check 'rp_constraints'
+Information: There are no relative placement groups in the design. (NDMUI-173)
+Running atomic-check 'scan_chain'
+Running atomic-check 'timing'
+1
+Running atomic-check 'routes'
+INFO: wire-opt feature for router enabled
+INFO: wire-opt feature for router enabled
+Cell Min-Routing-Layer = M1
+Cell Max-Routing-Layer = M9
+Turn off antenna since no rule is specified
+Information: Option route.detail.force_end_on_preferred_grid will be ignored since none of the layers have preferred grid. (ZRT-703)
+Warning: Cannot find a default contact code for layer CO. (ZRT-022)
+Warning: Port clk_i of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port mtvec_addr_i[28] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port mtvec_addr_i[18] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_req_o of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_gnt_i of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_addr_o[31] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_addr_o[30] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_addr_o[29] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_addr_o[28] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_addr_o[12] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_addr_o[11] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_addr_o[10] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_addr_o[3] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[31] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[29] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[28] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[27] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[26] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[25] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[24] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[21] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[20] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[19] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[17] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[14] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[12] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[10] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[9] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[8] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[7] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[6] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[4] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[1] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port instr_rdata_i[0] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_gnt_i of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rvalid_i of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_we_o of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_addr_o[30] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_addr_o[29] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_addr_o[28] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_addr_o[25] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_addr_o[24] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_addr_o[22] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_addr_o[21] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_addr_o[20] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_addr_o[19] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_addr_o[8] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_addr_o[7] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_addr_o[4] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_addr_o[3] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_addr_o[2] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_addr_o[1] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_addr_o[0] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[31] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[30] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[29] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[28] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[27] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[26] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[25] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[24] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[23] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[22] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[21] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[20] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[19] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[18] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[17] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[15] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[14] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[12] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[11] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[10] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[9] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[7] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[6] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[2] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_wdata_o[1] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[31] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[30] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[28] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[27] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[26] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[24] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[23] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[21] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[20] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[19] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[18] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[17] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[16] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[15] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[13] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[12] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[11] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[10] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[9] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[8] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[7] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[6] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[5] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[4] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[3] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[2] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[1] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port data_rdata_i[0] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_i[31] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_i[30] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_i[29] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_i[28] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_i[27] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_i[26] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_i[25] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_i[24] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_i[23] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_i[22] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_i[20] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_i[19] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_i[18] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_i[17] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_i[16] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_i[11] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_i[7] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_i[3] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_ack_o of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_id_o[4] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_id_o[3] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_id_o[2] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_id_o[1] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port irq_id_o[0] of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port debug_req_i of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port debug_running_o of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port core_sleep_o of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port VDD of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Port VSS of cell cv32e40p is unplaced.  This may impact routing result. (ZRT-740)
+Warning: Ignore 135 top cell ports with no pins. (ZRT-027)
+Skipping 1 internal pins that are not physical. Set route.common.verbose_level to > 0 and run routing command to get skipped pin names.
+Info: number of net_type_blockage: 0 
+Information: Via ladder engine would be activated for pattern must join connection in certain commands. Please refer to man-page for the command list. (ZRT-619)
+Information: AutoNdr rule can't be found. Check the settings.
+Information: When applicable Min-max layer allow_pin_connection mode will allow paths of length 5.32 outside the layer range. (ZRT-707)
+Information: When applicable Min-max layer allow_pin_connection mode will allow paths of length 5.32 outside the layer range on clock nets. (ZRT-718)
+Information: When applicable layer based tapering will taper up to 0.00 in distance from the pin. (ZRT-706)
+
+
+Start checking for open nets ... 
+
+net(boot_addr_i[31]) has floating ports (dbId = 0 idx_ = 0 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[30]) has floating ports (dbId = 1 idx_ = 1 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[29]) has floating ports (dbId = 2 idx_ = 2 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[28]) has floating ports (dbId = 3 idx_ = 3 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[27]) has floating ports (dbId = 4 idx_ = 4 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[26]) has floating ports (dbId = 5 idx_ = 5 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[25]) has floating ports (dbId = 6 idx_ = 6 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[24]) has floating ports (dbId = 7 idx_ = 7 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[23]) has floating ports (dbId = 8 idx_ = 8 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[22]) has floating ports (dbId = 9 idx_ = 9 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[21]) has floating ports (dbId = 10 idx_ = 10 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[20]) has floating ports (dbId = 11 idx_ = 11 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[19]) has floating ports (dbId = 12 idx_ = 12 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[18]) has floating ports (dbId = 13 idx_ = 13 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[17]) has floating ports (dbId = 14 idx_ = 14 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[16]) has floating ports (dbId = 15 idx_ = 15 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[15]) has floating ports (dbId = 16 idx_ = 16 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[14]) has floating ports (dbId = 17 idx_ = 17 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[13]) has floating ports (dbId = 18 idx_ = 18 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[12]) has floating ports (dbId = 19 idx_ = 19 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[11]) has floating ports (dbId = 20 idx_ = 20 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[10]) has floating ports (dbId = 21 idx_ = 21 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[9]) has floating ports (dbId = 22 idx_ = 22 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[8]) has floating ports (dbId = 23 idx_ = 23 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[7]) has floating ports (dbId = 24 idx_ = 24 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[6]) has floating ports (dbId = 25 idx_ = 25 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[5]) has floating ports (dbId = 26 idx_ = 26 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[4]) has floating ports (dbId = 27 idx_ = 27 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[3]) has floating ports (dbId = 28 idx_ = 28 numNodes = 2 numEdges = 0 numCmps = 2)
+net(boot_addr_i[2]) has floating ports (dbId = 29 idx_ = 29 numNodes = 2 numEdges = 0 numCmps = 2)
+net(optlc_net_3021) has floating ports (dbId = 30 idx_ = 30 numNodes = 5 numEdges = 0 numCmps = 5)
+net(core_i/N23) has floating ports (dbId = 31 idx_ = 31 numNodes = 7 numEdges = 0 numCmps = 7)
+net(mtvec_addr_i[31]) has floating ports (dbId = 32 idx_ = 32 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[30]) has floating ports (dbId = 33 idx_ = 33 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[29]) has floating ports (dbId = 34 idx_ = 34 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[27]) has floating ports (dbId = 36 idx_ = 36 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[26]) has floating ports (dbId = 37 idx_ = 37 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[25]) has floating ports (dbId = 38 idx_ = 38 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[24]) has floating ports (dbId = 39 idx_ = 39 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[23]) has floating ports (dbId = 40 idx_ = 40 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[22]) has floating ports (dbId = 41 idx_ = 41 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[21]) has floating ports (dbId = 42 idx_ = 42 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[20]) has floating ports (dbId = 43 idx_ = 43 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[19]) has floating ports (dbId = 44 idx_ = 44 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[17]) has floating ports (dbId = 46 idx_ = 46 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[16]) has floating ports (dbId = 47 idx_ = 47 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[15]) has floating ports (dbId = 48 idx_ = 48 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[14]) has floating ports (dbId = 49 idx_ = 49 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[13]) has floating ports (dbId = 50 idx_ = 50 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[12]) has floating ports (dbId = 51 idx_ = 51 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[11]) has floating ports (dbId = 52 idx_ = 52 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[10]) has floating ports (dbId = 53 idx_ = 53 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[9]) has floating ports (dbId = 54 idx_ = 54 numNodes = 2 numEdges = 0 numCmps = 2)
+net(mtvec_addr_i[8]) has floating ports (dbId = 55 idx_ = 55 numNodes = 2 numEdges = 0 numCmps = 2)
+net(core_i/N24) has floating ports (dbId = 56 idx_ = 56 numNodes = 3 numEdges = 0 numCmps = 3)
+net(core_i/N25) has floating ports (dbId = 57 idx_ = 57 numNodes = 17 numEdges = 0 numCmps = 17)
+net(core_i/N26) has floating ports (dbId = 58 idx_ = 58 numNodes = 15 numEdges = 0 numCmps = 15)
+net(core_i/phfnn_2087) has floating ports (dbId = 59 idx_ = 59 numNodes = 2 numEdges = 0 numCmps = 2)
+net(core_i/N28) has floating ports (dbId = 60 idx_ = 60 numNodes = 5 numEdges = 0 numCmps = 5)
+net(core_i/N29) has floating ports (dbId = 61 idx_ = 61 numNodes = 3 numEdges = 0 numCmps = 3)
+net(core_i/HFSNET_777) has floating ports (dbId = 62 idx_ = 62 numNodes = 36 numEdges = 0 numCmps = 36)
+net(core_i/N31_CDR3) has floating ports (dbId = 63 idx_ = 63 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[31]) has floating ports (dbId = 64 idx_ = 64 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[30]) has floating ports (dbId = 65 idx_ = 65 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[29]) has floating ports (dbId = 66 idx_ = 66 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[28]) has floating ports (dbId = 67 idx_ = 67 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[27]) has floating ports (dbId = 68 idx_ = 68 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[26]) has floating ports (dbId = 69 idx_ = 69 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[25]) has floating ports (dbId = 70 idx_ = 70 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[24]) has floating ports (dbId = 71 idx_ = 71 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[23]) has floating ports (dbId = 72 idx_ = 72 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[22]) has floating ports (dbId = 73 idx_ = 73 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[21]) has floating ports (dbId = 74 idx_ = 74 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[20]) has floating ports (dbId = 75 idx_ = 75 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[19]) has floating ports (dbId = 76 idx_ = 76 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[18]) has floating ports (dbId = 77 idx_ = 77 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[17]) has floating ports (dbId = 78 idx_ = 78 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[16]) has floating ports (dbId = 79 idx_ = 79 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[15]) has floating ports (dbId = 80 idx_ = 80 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[14]) has floating ports (dbId = 81 idx_ = 81 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[13]) has floating ports (dbId = 82 idx_ = 82 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[12]) has floating ports (dbId = 83 idx_ = 83 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[11]) has floating ports (dbId = 84 idx_ = 84 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[10]) has floating ports (dbId = 85 idx_ = 85 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[9]) has floating ports (dbId = 86 idx_ = 86 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[8]) has floating ports (dbId = 87 idx_ = 87 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[7]) has floating ports (dbId = 88 idx_ = 88 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[6]) has floating ports (dbId = 89 idx_ = 89 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[5]) has floating ports (dbId = 90 idx_ = 90 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[4]) has floating ports (dbId = 91 idx_ = 91 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[3]) has floating ports (dbId = 92 idx_ = 92 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_halt_addr_i[2]) has floating ports (dbId = 93 idx_ = 93 numNodes = 2 numEdges = 0 numCmps = 2)
+net(core_i/id_stage_i/N366) has floating ports (dbId = 94 idx_ = 94 numNodes = 5 numEdges = 0 numCmps = 5)
+net(core_i/N33) has floating ports (dbId = 95 idx_ = 95 numNodes = 3 numEdges = 0 numCmps = 3)
+net(hart_id_i[31]) has floating ports (dbId = 96 idx_ = 96 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[30]) has floating ports (dbId = 97 idx_ = 97 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[29]) has floating ports (dbId = 98 idx_ = 98 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[28]) has floating ports (dbId = 99 idx_ = 99 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[27]) has floating ports (dbId = 100 idx_ = 100 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[26]) has floating ports (dbId = 101 idx_ = 101 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[25]) has floating ports (dbId = 102 idx_ = 102 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[24]) has floating ports (dbId = 103 idx_ = 103 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[23]) has floating ports (dbId = 104 idx_ = 104 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[22]) has floating ports (dbId = 105 idx_ = 105 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[21]) has floating ports (dbId = 106 idx_ = 106 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[20]) has floating ports (dbId = 107 idx_ = 107 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[19]) has floating ports (dbId = 108 idx_ = 108 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[18]) has floating ports (dbId = 109 idx_ = 109 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[17]) has floating ports (dbId = 110 idx_ = 110 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[16]) has floating ports (dbId = 111 idx_ = 111 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[15]) has floating ports (dbId = 112 idx_ = 112 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[14]) has floating ports (dbId = 113 idx_ = 113 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[13]) has floating ports (dbId = 114 idx_ = 114 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[12]) has floating ports (dbId = 115 idx_ = 115 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[11]) has floating ports (dbId = 116 idx_ = 116 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[10]) has floating ports (dbId = 117 idx_ = 117 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[9]) has floating ports (dbId = 118 idx_ = 118 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[8]) has floating ports (dbId = 119 idx_ = 119 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[7]) has floating ports (dbId = 120 idx_ = 120 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[6]) has floating ports (dbId = 121 idx_ = 121 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[5]) has floating ports (dbId = 122 idx_ = 122 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[4]) has floating ports (dbId = 123 idx_ = 123 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[3]) has floating ports (dbId = 124 idx_ = 124 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[2]) has floating ports (dbId = 125 idx_ = 125 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[1]) has floating ports (dbId = 126 idx_ = 126 numNodes = 2 numEdges = 0 numCmps = 2)
+net(hart_id_i[0]) has floating ports (dbId = 127 idx_ = 127 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[31]) has floating ports (dbId = 128 idx_ = 128 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[30]) has floating ports (dbId = 129 idx_ = 129 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[29]) has floating ports (dbId = 130 idx_ = 130 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[28]) has floating ports (dbId = 131 idx_ = 131 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[27]) has floating ports (dbId = 132 idx_ = 132 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[26]) has floating ports (dbId = 133 idx_ = 133 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[25]) has floating ports (dbId = 134 idx_ = 134 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[24]) has floating ports (dbId = 135 idx_ = 135 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[23]) has floating ports (dbId = 136 idx_ = 136 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[22]) has floating ports (dbId = 137 idx_ = 137 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[21]) has floating ports (dbId = 138 idx_ = 138 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[20]) has floating ports (dbId = 139 idx_ = 139 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[19]) has floating ports (dbId = 140 idx_ = 140 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[18]) has floating ports (dbId = 141 idx_ = 141 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[17]) has floating ports (dbId = 142 idx_ = 142 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[16]) has floating ports (dbId = 143 idx_ = 143 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[15]) has floating ports (dbId = 144 idx_ = 144 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[14]) has floating ports (dbId = 145 idx_ = 145 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[13]) has floating ports (dbId = 146 idx_ = 146 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[12]) has floating ports (dbId = 147 idx_ = 147 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[11]) has floating ports (dbId = 148 idx_ = 148 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[10]) has floating ports (dbId = 149 idx_ = 149 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[9]) has floating ports (dbId = 150 idx_ = 150 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[8]) has floating ports (dbId = 151 idx_ = 151 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[7]) has floating ports (dbId = 152 idx_ = 152 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[6]) has floating ports (dbId = 153 idx_ = 153 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[5]) has floating ports (dbId = 154 idx_ = 154 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[4]) has floating ports (dbId = 155 idx_ = 155 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[3]) has floating ports (dbId = 156 idx_ = 156 numNodes = 2 numEdges = 0 numCmps = 2)
+net(dm_exception_addr_i[2]) has floating ports (dbId = 157 idx_ = 157 numNodes = 2 numEdges = 0 numCmps = 2)
+net(core_i/N34) has floating ports (dbId = 158 idx_ = 158 numNodes = 9 numEdges = 0 numCmps = 9)
+net(core_i/N35) has floating ports (dbId = 159 idx_ = 159 numNodes = 9 numEdges = 0 numCmps = 9)
+net(instr_addr_o[27]) has floating ports (dbId = 164 idx_ = 164 numNodes = 2 numEdges = 0 numCmps = 2)
+net(instr_addr_o[26]) has floating ports (dbId = 165 idx_ = 165 numNodes = 2 numEdges = 0 numCmps = 2)
+net(instr_addr_o[25]) has floating ports (dbId = 166 idx_ = 166 numNodes = 2 numEdges = 0 numCmps = 2)
+net(instr_addr_o[24]) has floating ports (dbId = 167 idx_ = 167 numNodes = 2 numEdges = 0 numCmps = 2)
+net(instr_addr_o[23]) has floating ports (dbId = 168 idx_ = 168 numNodes = 2 numEdges = 0 numCmps = 2)
+net(instr_addr_o[22]) has floating ports (dbId = 169 idx_ = 169 numNodes = 2 numEdges = 0 numCmps = 2)
+net(instr_addr_o[21]) has floating ports (dbId = 170 idx_ = 170 numNodes = 2 numEdges = 0 numCmps = 2)
+net(instr_addr_o[20]) has floating ports (dbId = 171 idx_ = 171 numNodes = 2 numEdges = 0 numCmps = 2)
+net(instr_addr_o[19]) has floating ports (dbId = 172 idx_ = 172 numNodes = 2 numEdges = 0 numCmps = 2)
+net(instr_addr_o[18]) has floating ports (dbId = 173 idx_ = 173 numNodes = 2 numEdges = 0 numCmps = 2)
+net(aps_rename_1_) has floating ports (dbId = 174 idx_ = 174 numNodes = 2 numEdges = 0 numCmps = 2)
+net(aps_rename_2_) has floating ports (dbId = 175 idx_ = 175 numNodes = 2 numEdges = 0 numCmps = 2)
+net(instr_addr_o[15]) has floating ports (dbId = 176 idx_ = 176 numNodes = 2 numEdges = 0 numCmps = 2)
+net(instr_addr_o[14]) has floating ports (dbId = 177 idx_ = 177 numNodes = 2 numEdges = 0 numCmps = 2)
+net(aps_rename_3_) has floating ports (dbId = 178 idx_ = 178 numNodes = 2 numEdges = 0 numCmps = 2)
+net(instr_addr_o[9]) has floating ports (dbId = 182 idx_ = 182 numNodes = 2 numEdges = 0 numCmps = 2)
+net(instr_addr_o[8]) has floating ports (dbId = 183 idx_ = 183 numNodes = 2 numEdges = 0 numCmps = 2)
+net(instr_addr_o[7]) has floating ports (dbId = 184 idx_ = 184 numNodes = 2 numEdges = 0 numCmps = 2)
+net(instr_addr_o[6]) has floating ports (dbId = 185 idx_ = 185 numNodes = 2 numEdges = 0 numCmps = 2)
+net(aps_rename_4_) has floating ports (dbId = 186 idx_ = 186 numNodes = 2 numEdges = 0 numCmps = 2)
+net(instr_addr_o[4]) has floating ports (dbId = 187 idx_ = 187 numNodes = 2 numEdges = 0 numCmps = 2)
+net(instr_addr_o[2]) has floating ports (dbId = 189 idx_ = 189 numNodes = 2 numEdges = 0 numCmps = 2)
+net(core_i/N36) has floating ports (dbId = 190 idx_ = 190 numNodes = 18 numEdges = 0 numCmps = 18)
+net(core_i/N37) has floating ports (dbId = 191 idx_ = 191 numNodes = 3 numEdges = 0 numCmps = 3)
+net(instr_rdata_i[31]) has floating ports (dbId = 192 idx_ = 192 numNodes = 3 numEdges = 0 numCmps = 3)
+net(instr_rdata_i[30]) has floating ports (dbId = 193 idx_ = 193 numNodes = 4 numEdges = 0 numCmps = 4)
+net(instr_rdata_i[29]) has floating ports (dbId = 194 idx_ = 194 numNodes = 3 numEdges = 0 numCmps = 3)
+net(instr_rdata_i[28]) has floating ports (dbId = 195 idx_ = 195 numNodes = 3 numEdges = 0 numCmps = 3)
+net(instr_rdata_i[27]) has floating ports (dbId = 196 idx_ = 196 numNodes = 3 numEdges = 0 numCmps = 3)
+net(instr_rdata_i[26]) has floating ports (dbId = 197 idx_ = 197 numNodes = 3 numEdges = 0 numCmps = 3)
+net(instr_rdata_i[25]) has floating ports (dbId = 198 idx_ = 198 numNodes = 3 numEdges = 0 numCmps = 3)
+net(instr_rdata_i[24]) has floating ports (dbId = 199 idx_ = 199 numNodes = 3 numEdges = 0 numCmps = 3)
+net(instr_rdata_i[23]) has floating ports (dbId = 200 idx_ = 200 numNodes = 4 numEdges = 0 numCmps = 4)
+net(instr_rdata_i[22]) has floating ports (dbId = 201 idx_ = 201 numNodes = 4 numEdges = 0 numCmps = 4)
+net(instr_rdata_i[21]) has floating ports (dbId = 202 idx_ = 202 numNodes = 3 numEdges = 0 numCmps = 3)
+net(instr_rdata_i[20]) has floating ports (dbId = 203 idx_ = 203 numNodes = 3 numEdges = 0 numCmps = 3)
+net(instr_rdata_i[19]) has floating ports (dbId = 204 idx_ = 204 numNodes = 3 numEdges = 0 numCmps = 3)
+net(instr_rdata_i[18]) has floating ports (dbId = 205 idx_ = 205 numNodes = 4 numEdges = 0 numCmps = 4)
+net(instr_rdata_i[17]) has floating ports (dbId = 206 idx_ = 206 numNodes = 3 numEdges = 0 numCmps = 3)
+net(instr_rdata_i[16]) has floating ports (dbId = 207 idx_ = 207 numNodes = 4 numEdges = 0 numCmps = 4)
+net(instr_rdata_i[15]) has floating ports (dbId = 208 idx_ = 208 numNodes = 4 numEdges = 0 numCmps = 4)
+net(instr_rdata_i[14]) has floating ports (dbId = 209 idx_ = 209 numNodes = 3 numEdges = 0 numCmps = 3)
+
+... and 13190 more nets has floating ports 
+
+Total number of nets = 13444, of which 0 are not extracted
+Total number of open nets = 13390, of which 0 are frozen
+
+Check 13444 nets, 13390 have Errors
+
+[CHECK OPEN NETS] Elapsed real time: 0:00:00 
+[CHECK OPEN NETS] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[CHECK OPEN NETS] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[CHECK OPEN NETS] Total (MB): Used    0  Alloctr    0  Proc 10749 
+Printing options for 'route.common.*'
+
+Printing options for 'route.detail.*'
+detail.enable_auto_ndr_flow                             :	 true                
+
+Printing options for 'route.auto_via_ladder.*'
+
+There are 0 out of total 13444 nets with relaxed min layer from GR.
+
+Begin full DRC check ...
+
+Information: Using 1 threads for routing. (ZRT-444)
+[DRC CHECK] Elapsed real time: 0:00:00 
+[DRC CHECK] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[DRC CHECK] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[DRC CHECK] Total (MB): Used    0  Alloctr    0  Proc 10749 
+Warning: No antenna rules defined, Skip antenna analysis. (ZRT-309)
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	0
+
+Information: The app option "route.detail.report_soft_drc_separately" will be on-by-default in future release. (ZRT-807)
+	@@@@@@@ TOTAL SOFT VIOLATIONS =	0
+
+
+Total Wire Length =                    0 micron
+Total Number of Contacts =             0
+Total Number of Wires =                0
+Total Number of PtConns =              0
+Total Number of Routed Wires =       0
+Total Routed Wire Length =           0 micron
+Total Number of Routed Contacts =       0
+	Layer       M1 :          0 micron
+	Layer       M2 :          0 micron
+	Layer       M3 :          0 micron
+	Layer       M4 :          0 micron
+	Layer       M5 :          0 micron
+	Layer       M6 :          0 micron
+	Layer       M7 :          0 micron
+	Layer       M8 :          0 micron
+	Layer       M9 :          0 micron
+	Layer     MRDL :          0 micron
+
+ 
+Redundant via conversion report:
+--------------------------------
+
+  Total optimized via conversion rate =  0.00% (0 / 0 vias)
+ 
+ 
+  Total double via conversion rate    =  0.00% (0 / 0 vias)
+ 
+ 
+  The optimized via conversion rate based on total routed via count =  0.00% (0 / 0 vias)
+ 
+ 
+
+
+Verify Summary:
+
+Total number of nets = 13444, of which 0 are not extracted
+Total number of open nets = 13390, of which 0 are frozen
+Total number of excluded ports = 0 ports of 0 unplaced cells connected to 0 nets
+                                 0 ports without pins of 0 cells connected to 0 nets
+                                 0 ports of 0 cover cells connected to 0 non-pg nets
+
+Total number of DRCs = 0
+Total number of antenna violations = no antenna rules defined
+Total number of tie to rail violations = not checked
+Total number of tie to rail directly violations = not checked
+
+Total number of DRCs on M3 and below = 0
+
+Running atomic-check 'safety_status'
+---------- Safety status report ----------
+Block: cv32e40p/03_placement
+---------- Messages ----------------------
+Information: Safety register related object counts for block cv32e40p/03_placement. (SR-000)
+Information: Safety repelling group bound related object counts for block cv32e40p/03_placement. (SR-032)
+Information: Safety core group related object counts for block cv32e40p/03_placement. (SR-132)
+Information: Failsafe FSM related object counts for block cv32e40p/03_placement. (SR-059)
+Information: Safety error code related object counts for block cv32e40p/03_placement. (SR-192)
+---------- Summary -----------------------
+Statistics - passed/failed
+------------------------------------------------------------
+| type                     category  total  passed  failed |
+| ====  ===========================  =====  ======  ====== |
+| SR          safety register rules      0       0       0 |
+| SR         safety register groups      0       0       0 |
+| RGB        repelling group bounds      0       0       0 |
+| RGB   repelling group bound cores      0       0       0 |
+| SC              safety core rules      0       0       0 |
+| SC             safety core groups      0       0       0 |
+| SC                   safety cores      0       0       0 |
+| FSM            failsafe FSM rules      0       0       0 |
+| FSM           failsafe FSM groups      0       0       0 |
+| SEC       safety error code rules      0       0       0 |
+| SEC      safety error code groups      0       0       0 |
+------------------------------------------------------------
+
+------- end of Safety status report ------
+1
+Running atomic-check 'unbound'
+****************************************
+Report : design
+Design : cv32e40p_top
+Version: X-2025.06-SP3
+Date   : Thu Dec 17 16:57:46 2026
+****************************************
+1
+Running atomic-check '3d_netlist'
+1
+
+  *** EMS Message summary ***
+  ----------------------------------------------------------------------------------------------------
+  Rule         Type   Count      Message
+  ----------------------------------------------------------------------------------------------------
+  CTS-008      Warn   7          Clock reference cell %libcell has %value.
+  CTS-902      Warn   1          No AON (always-on) buffers or inverters available for CTS.
+  CTS-903      Warn   80         Cell %cell instantiated in the clock network with lib cell %libc...
+  CTS-904      Warn   7          Clock reference cell %libcell(cell %cell) have no LEQ cell speci...
+  DCHK-004     Warn   176        In design '%design', input pin '%object' of hierarchical cell '%...
+  DCHK-016     Warn   326        In design '%design', port '%object' is not connected to any nets.
+  DCHK-028     Warn   2          In design '%design', ref '%object' was not used.
+  DCHK-104     Info   4          The layer '%layer' does not contain any PG shapes.
+  DCHK-105     Warn   44         The spacing of layer '%layer' is greater than the difference of ...
+  DFT-011      Info   2          The design has no scan chain defined in the scandef.
+  DMM-118      Info   2          Mismatch type %mmtype is detected on object type %objtype at obj...
+  MIB-001      Warn   2          There are either no MIBs in the design or all MIB blocks are mar...
+  TCK-001      Warn   4          The reported endpoint '%endpoint' is unconstrained. Reason: '%re...
+  ----------------------------------------------------------------------------------------------------
+  Total 657 EMS messages : 0 errors, 649 warnings, 8 info.
+  ----------------------------------------------------------------------------------------------------
+
+  *** Non-EMS message summary *** 
+  ----------------------------------------------------------------------------------------------------
+   Rule         Type   Count      Message
+  ----------------------------------------------------------------------------------------------------
+       ABS-271   Warn          2 There is no constraint mapping file for the design.
+       ABS-332   Warn          1 The design has no %s.
+       CTP-064   Warn          1 CTS_CONSTRAINT file specification for block %s is missing from s...
+       CTS-101   Info          1 %s will work on the following scenarios.
+       CTS-107   Info          1 %s will work on all clocks in active scenarios, including %d mas...
+       CTS-973   Info          3 The value of option cts.compile.enable_cell_relocation has been ...
+      DCHK-048   Warn        163 Port '%s' is not placed.
+     DPCHK-008   Warn          2 Design '%s' does not have FinFET grid.
+       DPP-054   Info          1 Default error view %s is created in GUI error browser.
+       DPP-441   Warn          1 Found no block voltage area or power domain for shaping
+      DPPA-268   Warn          5 Didn't find any enabled planning block for %s.
+      DPPA-475   Warn          1 Detected dimension mismatch between the boundary and bbox, for b...
+     NDMUI-173   Info          1 There are no relative placement groups in the design.
+       NEX-011   Info          1 %s
+       NEX-017   Info          2 r = %f ohm/um, via_r = %f ohm/cut, c = %f ff/um, cc = %f ff/um (...
+       NEX-022   Info          1 The RC mode used is %s.
+       PDC-003   Warn          2 Routing direction of metal layer %s is neither "horizontal" nor ...
+       TIM-111   Info          1 Update timing completed net estimation for all the timing graph ...
+       TIM-112   Info          1 Net estimation statistics: timing graph nets = %u, routed nets =...
+       TIM-125   Info          1 The stitching and editing of coupling caps is turned %s for desi...
+      UNDO-016   Info          1 The command '%s' cleared the undo history.
+       ZRT-022   Warn          1 Cannot find a default contact code for layer %s.
+       ZRT-027   Warn          1 Ignore %d top cell ports with no pins.
+       ZRT-309   Warn          1 No antenna rules defined, Skip antenna analysis.
+       ZRT-444   Info          1 Using %d threads for routing.
+       ZRT-619   Info          1 Via ladder engine would be activated for pattern must join conne...
+       ZRT-703   Info          1 Option route.detail.force_end_on_preferred_grid will be ignored ...
+       ZRT-706   Info          1 When applicable layer based tapering will taper up to %.2f in di...
+       ZRT-707   Info          1 When applicable Min-max layer allow_pin_connection mode will all...
+       ZRT-718   Info          1 When applicable Min-max layer allow_pin_connection mode will all...
+       ZRT-740   Warn        135 %s is unplaced.  This may impact routing result.
+       ZRT-807   Info          1 The app option "%s" will be on-by-default in future release.
+  ----------------------------------------------------------------------------------------------------
+  Total 338 non-EMS messages : 0 errors, 316 warnings, 22 info.
+  ----------------------------------------------------------------------------------------------------

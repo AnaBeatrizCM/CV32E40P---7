@@ -1,0 +1,222 @@
+#@ # 
+#@ # Running fc_shell Version X-2025.06-SP3 for linux64 -- Feb 27, 2026
+#@ # Date:   Thu Dec 17 16:29:32 2026
+#@ # Run by: xmen-aluno@xmen16
+#@ 
+
+source      /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/icc2/setup/tech_setup.tcl
+source      /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/icc2/setup/icc2_setup.tcl
+set DLIB_DIR            "${PRJT_BASE}/dlib"
+set PREV_STAGE          "floorplan"
+set DESIGN_STAGE        "placement"
+file mkdir              ${RPT_DIR}/${DESIGN_STAGE}
+open_lib                $DLIB_DIR/${DESIGN}.dlib/
+copy_block             -from ${DESIGN}/${PREV_STAGE}                        -to ${DESIGN}/${DESIGN_STAGE}
+copy_block             -from_block ${DESIGN}/${PREV_STAGE}                        -to_block ${DESIGN}/${DESIGN_STAGE}
+copy_block -from_block cv32e40p/02_floorplan.design
+-to_block cv32e40p/03_placement.design
+copy_block -from cv32e40p/02_floorplan.design
+-to cv32e40p/03_placement.design
+copy_block -from cv32e40p/02_floorplan.design
+-to cv32e40p/03_placement.design
+copy_block -from_block cv32e40p/02_floorplan.design     			-to_block cv32e40p/03_placement.design
+current_block          ${DESIGN}/${DESIGN_STAGE}
+set PREV_STAGE          "02_floorplan"
+set DESIGN_STAGE        "03_placement"
+copy_block -from_block cv32e40p/02_floorplan.design     			-to_block cv32e40p/03_placement.design
+current_block          ${DESIGN}/${DESIGN_STAGE}
+save_block              -as ${DESIGN}/${DESIGN_STAGE}                         -compress
+set_svf -append  ${OUT_DIR}/${DESIGN}.svf
+check_design            -checks pre_placement_stage                         -ems_database ${DLIB_DIR}/${DESIGN}.dlib/${DESIGN}/design_label.${DESIGN_STAGE}/check_pre_placement.ems
+suppress_message -force CMD-013
+redirect -file /dev/null { set previous_unified_check_report_format_enable [get_app_option_value -name da.common.unified_check_report_format] }
+redirect -file /dev/null { set_app_options -name da.common.unified_check_report_format -value false }
+suppress_message -force CMD-013
+suppress_message -force CMD-013; report_design_mismatch -check_design >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17163611.log
+suppress_message -force CMD-013; check_scan_chain >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17163611.log
+suppress_message -force CMD-013; check_mv_design >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17163611.log
+suppress_message -force CMD-013; check_rp_constraints >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17163611.log
+suppress_message -force CMD-013; check_timing >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17163611.log
+suppress_message -force CMD-013; check_hier_design -stage pre_placement >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17163611.log
+unsuppress_message CMD-013
+redirect -file /dev/null { set_app_options -name da.common.unified_check_report_format -value $previous_unified_check_report_format_enable }
+report_timing -exceptions
+check_design2026Dec17163611.log
+report_timing
+report_constraints -all_violators
+check_design            -checks physical_constraints                         -ems_database ${DLIB_DIR}/${DESIGN}.dlib/${DESIGN}/design_label.${DESIGN_STAGE}/check_physical_constraints.ems
+suppress_message -force CMD-013
+redirect -file /dev/null { set previous_unified_check_report_format_enable [get_app_option_value -name da.common.unified_check_report_format] }
+redirect -file /dev/null { set_app_options -name da.common.unified_check_report_format -value false }
+suppress_message -force CMD-013
+suppress_message -force CMD-013; check_physical_constraints >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17164538.log
+unsuppress_message CMD-013
+redirect -file /dev/null { set_app_options -name da.common.unified_check_report_format -value $previous_unified_check_report_format_enable }
+report_design           -summary
+report_user_units
+get_scenarios
+report_scenarios        -nosplit
+current_scenario
+set_scenario_status     -active true [all_scenarios]
+report_ideal_network    -scenarios [all_scenarios]
+report_ignored_layers
+report_host_options
+report_qor              -summary
+get_scan_chain_count
+check_scan_chain
+report_net_fanout -high_fanout
+report_net_fanout -threshold 60
+set_app_options -name opt.tie_cell.max_fanout -value 5
+remove_placement_blockages   -all -verbose
+remove_routing_blockages     -all -verbose
+start_gui
+gui_set_pref_value -category {SelectByNamePalette} -key {ObjectType} -value {Logical Cells}
+win_set_filter -visible -class cell -filter {alignment_marker_margin assembly_die_margin bridge clock_margin filler_allowed_margin hard_macro_margin hard_margin route_blockage_margin seal_ring_margin soft_margin substrate} -layer {}
+win_set_filter -visible -class pseudo_bump -filter {deleted} -layer {}
+win_set_filter -visible -class pseudo_tsv -filter {deleted} -layer {}
+win_set_filter -visible -class placement_blockage -filter {wiring} -layer {0-82}
+win_set_filter -expand_cell_types {soft_macro  }
+win_set_select_class -visible {cell port bound routing_blockage shaping_blockage pg_region bump_region pseudo_bump pseudo_tsv pin_blockage block_shielding topology_node topology_edge topology_repeater annotation_shape core_area die_area edit_group shape via terminal fill_cell metal_area metal_area_hole placement_blockage }
+win_set_filter -class cell -filter {alignment_marker_margin array assembly_die_margin bridge clock_margin filler_allowed_margin hard_macro_margin hard_margin route_blockage_margin seal_ring_margin soft_margin substrate} -layer {}
+win_set_filter -class pseudo_bump -filter {deleted} -layer {}
+win_set_filter -class pseudo_tsv -filter {deleted} -layer {}
+win_set_filter -class placement_blockage -filter {wiring} -layer {0-82}
+win_set_select_class {cell port bound routing_blockage shaping_blockage pg_region bump_region pseudo_bump pseudo_tsv pin_blockage topology_node topology_edge topology_repeater annotation_shape edit_group shape via metal_area metal_area_hole placement_blockage }
+get_lib_cells */*CLKBUF*
+get_lib_cells */*BUF*
+report_lib_cell saed32rvt_c/NBUFFX2_RVT
+report_lib_cell saed32rvt_c/NBUFFX4_RVT
+report_lib_cell saed32rvt_c/NBUFFX8_RVT
+get_attribute [get_lib_cells saed32rvt_c/NBUFFX2_RVT] dont_use
+get_attribute [get_lib_cells saed32rvt_c/NBUFFX4_RVT] dont_use
+get_attribute [get_lib_cells saed32rvt_c/NBUFFX8_RVT] dont_use
+report_lib_cell -objects [get_lib_cells saed32rvt_c/NBUFFX2_RVT]
+report_lib_cell -objects [get_lib_cells saed32rvt_c/NBUFFX4_RVT]
+report_lib_cell -objects [get_lib_cells saed32rvt_c/NBUFFX8_RVT]
+get_lib_pins saed32rvt_c/NBUFFX2_RVT/*
+get_lib_pins saed32rvt_c/NBUFFX4_RVT/*
+get_lib_pins saed32rvt_c/NBUFFX8_RVT/*
+get_attribute [get_lib_cells saed32rvt_c/NBUFFX2_RVT] function
+get_attribute [get_lib_pins saed32rvt_c/NBUFFX2_RVT/Y] function
+get_attribute [get_lib_pins saed32rvt_c/NBUFFX4_RVT/Y] function
+get_attribute [get_lib_pins saed32rvt_c/NBUFFX8_RVT/Y] function
+get_attribute $CTS_CELLS valid_purposes
+set CTS_LIB_CELL_PATTERN_LIST "saed32rvt_c/NBUFFX2_RVT saed32rvt_c/NBUFFX4_RVT saed32rvt_c/NBUFFX8_RVT"
+set CTS_CELLS [get_lib_cells $CTS_LIB_CELL_PATTERN_LIST]
+set_dont_touch $CTS_CELLS false
+suppress_message ATTR-12
+set_lib_cell_purpose -exclude cts [get_lib_cells]
+set_lib_cell_purpose -include cts $CTS_CELLS
+unsuppress_message ATTR-12
+get_lib_cells */*TAP*
+get_lib_cells */*FILL*
+get_lib_cells */*ENDCAP*
+get_lib_cells */*WELL*
+get_lib_cells */*TIE*
+legalize_placement
+set_lib_cell_purpose -include optimization [get_lib_cells $TIE_HIGH]
+set_lib_cell_purpose -include optimization [get_lib_cells $TIE_LOW]
+set_dont_touch [get_lib_cells $TIE_HIGH] false
+set_dont_touch [get_lib_cells $TIE_LOW] false
+report_app_options      place.coarse.auto_density_control
+report_app_options place.coarse.*
+report_app_options place_opt.*
+report_app_options top_level.*
+set BOTTOM_ROUTING_LAYER        M1
+set TOP_ROUTING_LAYER           M9
+remove_ignored_layers           -all
+set_ignored_layers              -min_routing_layer  $BOTTOM_ROUTING_LAYER                                 -max_routing_layer  $TOP_ROUTING_LAYER
+report_app_options  opt.dft.optimize_scan_chain
+reset_app_options   opt.dft.optimize_scan_chain
+report_app_options  opt.dft.optimize_scan_chain
+create_placement -congestion -congestion_effort high -effort high
+place_opt
+
+
+set_app_options -list {place_opt.flow.fusion_handoff false}
+ucf  -from final_opto -to final_opto
+set_app_options -list {place_opt.flow.fusion_handoff false}
+
+create_routing_rule _snps_autoNdr_delay_1w3s -spacings {M1 { 0.050000 } M2 { 0.248000 } M3 { 0.552000 } M4 { 0.552000 } M5 { 1.160000 } M6 { 0.056000 } M7 { 0.056000 } M8 { 0.056000 } M9 { 0.160000 } }  -spacing_weight_levels {M1 { medium } M2 { medium } M3 { medium } M4 { medium } M5 { medium } M6 { medium } M7 { medium } M8 { medium } M9 { medium } }
+
+
+
+
+legalize_placement  -incremental
+set diretivas {analyze_design_violations block_ready_for_top cts_qor design_states dp_floorplan_rules dp_pre_block_shaping dp_pre_budgeting dp_pre_clock_trunk_planning dp_pre_create_placement_abstract dp_pre_create_timing_abstract dp_pre_floorplan dp_pre_macro_placement dp_pre_pin_placement dp_pre_power_insertion dp_pre_push_down dp_pre_timing_estimation feedthroughs finfet_grid hier_pre_compile hier_timing mib_alignment netlist physical_constraints pin_placement clock_trees design_mismatch hier_pre_clock_tree legality mv_design scan_chain timing design_mismatch hier_pre_placement mv_design rp_constraints scan_chain timing routes safety_status unbound 3d_netlist}
+check_design -checks $diretivas
+suppress_message -force CMD-013
+redirect -file /dev/null { set previous_unified_check_report_format_enable [get_app_option_value -name da.common.unified_check_report_format] }
+redirect -file /dev/null { set_app_options -name da.common.unified_check_report_format -value false }
+suppress_message -force CMD-013
+suppress_message -force CMD-013; analyze_design_violations -stage preroute -type max_trans >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_hier_design -stage block_ready_for_top >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_cts_qor >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_design_states -verbose >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_dp_design -floorplan_rules >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_dp_design -pre_block_shaping >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_dp_design -pre_budgeting >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_dp_design -pre_clock_trunk_planning >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_dp_design -pre_create_placement_abstract >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_dp_design -pre_create_timing_abstract >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_dp_design -pre_floorplan >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_dp_design -pre_macro_placement >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_dp_design -pre_pin_placement >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_dp_design -pre_power_insertion >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_dp_design -pre_push_down >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_dp_design -pre_timing_estimation >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_feedthroughs >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_finfet_grid >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_hier_design -stage pre_compile >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_hier_design -stage timing >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_mib_alignment -verbose >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_netlist >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_physical_constraints >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_pin_placement >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_clock_trees >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; report_design_mismatch -check_design >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_hier_design -stage pre_clock_tree >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_legality >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_mv_design >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_scan_chain >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_timing >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; report_design_mismatch -check_design >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_hier_design -stage pre_placement >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_mv_design >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_rp_constraints >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_scan_chain >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_timing >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_routes >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; report_safety_status >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; report_unbound >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+suppress_message -force CMD-013; check_netlist_for_3d >> /home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/check_design2026Dec17165743.log
+unsuppress_message CMD-013
+redirect -file /dev/null { set_app_options -name da.common.unified_check_report_format -value $previous_unified_check_report_format_enable }
+check_legality          -verbose        > ${RPT_DIR}/${DESIGN_STAGE}/placement_legality.rpt
+report_placement        -verbose high                         >   ${RPT_DIR}/${DESIGN_STAGE}/report_placement.rpt
+check_pg_drc            >   ${RPT_DIR}/${DESIGN_STAGE}/check_pg_drc.rpt
+check_pg_missing_vias   >   ${RPT_DIR}/${DESIGN_STAGE}/check_pg_missing_vias.rpt
+check_pg_connectivity   >   ${RPT_DIR}/${DESIGN_STAGE}/check_pg_connectivity.rpt
+report_utilization      >   ${RPT_DIR}/${DESIGN_STAGE}/report_utilization_postPlacement.rpt
+check_legality          -verbose        > ${RPT_DIR}/${DESIGN_STAGE}/placement_legality.rpt
+report_placement        -verbose high                         >   ${RPT_DIR}/${DESIGN_STAGE}/report_placement.rpt
+check_pg_drc            >   ${RPT_DIR}/${DESIGN_STAGE}/check_pg_drc.rpt
+check_pg_missing_vias   >   ${RPT_DIR}/${DESIGN_STAGE}/check_pg_missing_vias.rpt
+check_pg_connectivity   >   ${RPT_DIR}/${DESIGN_STAGE}/check_pg_connectivity.rpt
+report_utilization      >   ${RPT_DIR}/${DESIGN_STAGE}/report_utilization_postPlacement.rpt
+report_congestion       -rerun_global_router > ${RPT_DIR}/${DESIGN_STAGE}/report_congestion.rpt
+report_power            > ${RPT_DIR}/${DESIGN_STAGE}/report_power.rpt
+report_qor              -summary                         > ${RPT_DIR}/${DESIGN_STAGE}/report_qor_summary.rpt
+report_qor              -significant_digits 3                         -scenarios [get_scenarios]                         > ${RPT_DIR}/${DESIGN_STAGE}/report_qor.rpt
+report_qor              -significant_digits 6                         -scenarios [get_scenarios]                         > ${RPT_DIR}/${DESIGN_STAGE}/report_qor.rpt
+report_timing           -delay_type        max                         -scenarios         [get_scenarios]                         -nworst            3                         -max_paths         10                         -slack_lesser_than 0.0                         -significant_digits 4                         > ${RPT_DIR}/${DESIGN_STAGE}/report_sta_setup.rpt
+report_timing           -delay_type        max                         -scenarios         [get_scenarios]                         -nworst            3                         -max_paths         10                         -slack_lesser_than 0.0                         -significant_digits 6                         > ${RPT_DIR}/${DESIGN_STAGE}/report_sta_setup.rpt
+# Report Hold
+report_timing           -delay_type        min                         -scenarios         [get_scenarios]                         -report_by         scenario                         -nworst            3                         -max_paths         10                         -slack_lesser_than 0.0                         -significant_digits 6                         > ${RPT_DIR}/${DESIGN_STAGE}/report_sta_hold.rpt
+report_constraints      -all_violators                         -scenarios [get_scenarios]                         -significant_digits 6                         > ${RPT_DIR}/${DESIGN_STAGE}/report_drv.rpt
+gui_zoom -window [gui_get_current_window -types Layout -mru] -factor 2 -at_point {136.228 156.532}
+gui_zoom -window [gui_get_current_window -types Layout -mru] -factor 2 -at_point {136.171 156.532}
+gui_zoom -window [gui_get_current_window -types Layout -mru] -factor 0.5 -at_point {131.392 152.115}
+gui_zoom -window [gui_get_current_window -types Layout -mru] -factor 0.5 -at_point {131.392 152.043}
+gui_zoom -window [gui_get_current_window -types Layout -mru] -factor 0.5 -at_point {131.392 152.043}
+gui_zoom -window [gui_get_current_window -view] -full

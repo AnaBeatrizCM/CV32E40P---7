@@ -1,0 +1,9 @@
+Command check_pg_drc started  at Thu Dec 17 16:59:34 2026
+Command check_pg_drc finished at Thu Dec 17 16:59:38 2026
+CPU usage for check_pg_drc: 3.75 seconds ( 0.00 hours)
+Elapsed time for check_pg_drc: 3.76 seconds ( 0.00 hours)
+Total number of errors found: 5
+   5 insufficient spacings on M1
+------------
+Description of the errors can be seen in gui error set "DRC_report_by_check_pg_drc"
+------------

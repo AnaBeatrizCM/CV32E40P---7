@@ -1,0 +1,14 @@
+****************************************
+Report : timing
+        -path_type full
+        -delay_type min
+        -nworst 3
+        -max_paths 10
+        -slack_lesser_than 0.000000
+        -report_by scenario
+Design : cv32e40p_top
+Version: X-2025.06-SP3
+Date   : Thu Dec 17 17:00:47 2026
+****************************************
+No paths.
+1

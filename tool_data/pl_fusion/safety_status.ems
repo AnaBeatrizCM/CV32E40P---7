@@ -1,0 +1,24 @@
+<Database>
+versionNumber:2
+Name/home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/tool_data/pl_fusion/safety_status.ems
+Creation TimeThu Dec 17 16:57:46 2026
+Modified TimeThu Dec 17 16:57:46 2026
+Design Namecv32e40p
+Library Namecv32e40p.dlib
+</Database>
+<RuleCount>
+SR-0001
+SR-0321
+SR-0591
+SR-1321
+SR-1921
+</RuleCount>
+<UserDefinedRules>
+</UserDefinedRules>
+<Messages>
+SR-000Informationblockcv32e40p/03_placement10critical_register_conn_count011critical_register_count011critical_register_inst_count011fault_tolerant_register_conn_count011fault_tolerant_register_count011fault_tolerant_register_inst_count011group_count011group_failed_count011group_passed_count011redundancy_register_conn_count011redundancy_register_count011redundancy_register_inst_count011register_conn_with_spfm_loss_count011register_inst_with_soft_error_rate010register_inst_with_spfm_loss_count011register_with_soft_error_rate_legendsafety registers with soft error rate:10register_with_spfm_loss_count011rule_count011rule_failed_count011rule_passed_count011rule_with_fit_rate010rule_with_fit_rate_legendsafety register rules with fit rate threshold:10spfm_target010spfm_target_legend10srr_exclude0/0/0/010srr_exclude_legendexcluded for safety registers (total/hiers/cells/pins):10tap_cell_count011target_register_conn_count011target_register_count011target_register_inst_count011tree_split_buffer_count011voting_cell_count011
+SR-032Informationblockcv32e40p/03_placement10rgb_core_count011rgb_core_failed_count011rgb_core_ignored_cells011rgb_core_ignored_nets011rgb_core_internal_cells011rgb_core_internal_nets011rgb_core_passed_count011rgb_core_total_cells011rgb_core_total_nets011rgb_core_transit_cells011rgb_core_transit_nets011rgb_core_with_rb_count011rgb_core_without_rb_count011rgb_count011rgb_failed_count011rgb_passed_count011rgb_routing_blkg_count011rgb_with_rb_count011rgb_without_rb_count011
+SR-132Informationblockcv32e40p/03_placement10critical_core_count011critical_core_grp_count011critical_core_inst_count011scg_core_count011scg_core_failed_count011scg_core_ignored_cells011scg_core_ignored_nets011scg_core_internal_cells011scg_core_internal_nets011scg_core_passed_count011scg_core_total_cells011scg_core_total_nets011scg_core_transit_cells011scg_core_transit_nets011scg_core_with_rb_count011scg_core_without_rb_count011scg_count011scg_failed_count011scg_passed_count011scg_routing_blkg_count011scg_with_rb_count011scg_without_rb_count011scr_count011scr_failed_count011scr_passed_count011tree_split_buffer_count011
+SR-059Informationblockcv32e40p/03_placement10fsmg_count011fsmg_failed_count011fsmg_passed_count011fsmr_count011fsmr_failed_count011fsmr_passed_count011
+SR-192Informationblockcv32e40p/03_placement10secg_count011secg_failed_count011secg_passed_count011secr_count011secr_failed_count011secr_passed_count011
+</Messages>

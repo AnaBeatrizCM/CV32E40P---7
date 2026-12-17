@@ -1,0 +1,21 @@
+<Database>
+versionNumber:2
+Name/home/xmen-aluno/physical_design_AnaBeatriz/hands/CV32E40P---7/dlib/cv32e40p.dlib/cv32e40p/design_label.03_placement/check_pre_placement.ems
+Creation TimeThu Dec 17 16:36:11 2026
+Modified TimeThu Dec 17 16:36:12 2026
+Design Namecv32e40p
+Library Namecv32e40p.dlib
+</Database>
+<RuleCount>
+DFT-0111
+DMM-1181
+TCK-0012
+</RuleCount>
+<UserDefinedRules>
+</UserDefinedRules>
+<Messages>
+DMM-118Informationmmactionrepair10mmhandlerassign_prefer_direction_for_metal_layer10mmobjnamelayer_missing_prefer_direction_cv32e40p.dlib:cv32e40p/03_placement.design10mmtypelayer_missing_prefer_direction10objnamecv32e40p.dlib:cv32e40p/03_placement.design10objtypeblock10repairedstatenot_repaired10
+DFT-011Informationreason10
+TCK-001Warningcornercorner_ff1[ get_corners { corner_ff } ]40endpointinstr_addr_o[1]1[ get_port { instr_addr_o[1] } ]7modefunc1[ get_modes { func } ]39reasoncase constant10
+TCK-001Warningcornercorner_ff1[ get_corners { corner_ff } ]40endpointinstr_addr_o[0]1[ get_port { instr_addr_o[0] } ]7modefunc1[ get_modes { func } ]39reasoncase constant10
+</Messages>
