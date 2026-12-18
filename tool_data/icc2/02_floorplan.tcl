@@ -66,7 +66,7 @@ set_svf -append  ${OUT_DIR}/${DESIGN}.svf
 # ################################################################################
 # # By default, the initialize_floorplan command creates site arrays. To modify Rows you must use -use_site_row
 
-initialize_floorplan -shape R -orientation N -side_ratio {1 1 1 1} -core_offset {1}
+initialize_floorplan -shape R -orientation N -side_ratio {1 1 1 1} -core_offset {2}
 
 shape_blocks
 
@@ -147,8 +147,8 @@ set_app_options -name plan.pgroute.ignore_signal_route -value true
 
 ## PG RING 
 create_pg_ring_pattern ring_pattern -horizontal_layer M9 \
-   -horizontal_width {0.30} -horizontal_spacing {0.20} \
-   -vertical_layer M8 -vertical_width {0.30} -vertical_spacing {0.20} \
+   -horizontal_width {0.30} -horizontal_spacing {0.30} \
+   -vertical_layer M8 -vertical_width {0.30} -vertical_spacing {0.30} \
    -track_alignment auto 
   
 
